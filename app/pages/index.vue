@@ -1,11 +1,11 @@
 <template>
   <div>
-    <!-- <IntroSection /> -->
-    <!-- <SkillsSection /> -->
+    <IntroSection />
+    <SkillsSection />
     <AiSection />
-    <!-- <ExperienceSection /> -->
-    <!-- <ProjectsSection /> -->
-    <!-- <EducationSection /> -->
+    <ExperienceSection />
+    <ProjectsSection />
+    <EducationSection />
   </div>
 </template>
 

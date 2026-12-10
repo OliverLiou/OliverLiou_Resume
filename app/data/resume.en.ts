@@ -305,7 +305,7 @@ export const resumeDataEn: ResumeState = {
         items: [
           'Design prompt structures according to task types.',
           'Create prompts with clear "output formats" and "boundary conditions".',
-          'Use AI to refine and enhance prompts, transforming colloquial text into more precise versions.',
+          'Leverage AI to refine and enhance prompts, transforming natural language prompts into more precise versions.',
         ],
       },
     ],

@@ -114,7 +114,7 @@
                     <template #footer>
                       <div class="flex justify-end">
                         <UButton
-                          to="https://github.com/OliverLiou/personal-ai-kit/blob/main/.github/agents/vue-doc.agents.md"
+                          to="https://github.com/OliverLiou/personal-ai-kit/blob/main/.github/agents/vue-doc.agent.md"
                           target="_blank"
                           variant="solid"
                           color="neutral"
