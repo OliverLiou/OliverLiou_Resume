@@ -33,6 +33,6 @@
     "@iconify-json/streamline": "^1.2.5",
     "@iconify-json/vscode-icons": "^1.2.37",
     "@types/node": "^25.0.0",
-    "oxc-parser": "^0.96.0"
+    "oxc-parser": "^0.162.0"
   }
 }
