@@ -8,6 +8,8 @@ import type { ButtonProps, PageFeatureProps, TreeItem } from "@nuxt/ui"
 export interface Profile {
   name: string
   title: string
+  role: string
+  headline: string
   description: string,
   features: PageFeatureProps[],
   links: ButtonProps[],
@@ -17,6 +19,12 @@ export interface Profile {
     github: string
     linkedin: string
   }
+  stats: ProfileStat[]
+}
+
+export interface ProfileStat {
+  value: string
+  label: string
 }
 
 // Experience
@@ -58,14 +66,43 @@ export interface featureItem {
   label: string,
   description: string
 }
+
+export interface ProjectMetric {
+  value: string
+  label: string
+}
+
+export interface ProjectFollowUp {
+  text: string
+  linkText: string
+  linkTo: string
+}
+
 // Project
 export interface Project {
   name: string
   nameEn?: string
   description: string
-  period: Period
+  period?: Period
   technologies: string[]
   features: featureItem[]
+  featured?: boolean
+  detailed?: boolean
+  tagline?: string
+  background?: string
+  metrics?: ProjectMetric[]
+  highlights?: featureItem[]
+  deepDive?: string[]
+  deepDiveMetrics?: string[]
+  followUp?: ProjectFollowUp
+}
+
+// Personal creation (Side Project)
+export interface PersonalWork {
+  title: string
+  description: string
+  videoUrl?: string
+  badge?: string
 }
 
 // Education
@@ -126,6 +163,7 @@ export interface ResumeState {
   projects: Project[]
   education: Education[]
   ai: AiApplicationData
+  personalWorks: PersonalWork[]
 }
 
 // UI Component Types

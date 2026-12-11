@@ -16,33 +16,48 @@ export const resumeDataZh: ResumeState = {
   profile: {
     name: '劉亦剛',
     title: '資深工程師',
-    description: '資深軟體工程師，具備 8+年的開發經驗，擅長打造企業使用的網頁應用程式',
+    role: 'Senior Software Engineer',
+    headline: '一位持續學習的軟體工程師',
+    description: '累積 9+ 年企業系統開發經驗，主要專注於全端開發、系統整合與業務流程數位化，並持續探索更合適的技術與開發方式。',
     features: [
       {
         title: '開發習慣',
-        description: '重視專案整體的「長期健康」，致力於撰寫三個月後「自己或同事也能輕易看懂」的程式碼',
+        description: '寫三個月後還看得懂的程式碼',
         icon: 'lucide:folder-code'
       },
       {
         title: "獨立當責",
-        description: "能獨立負責從需求分析、開發實作到自動化部署的完整週期，主動回報進度並確保最終交付的成果",
+        description: "需求到部署整段負責",
         icon: "lucide:target"
       },
       {
         title: '持續學習',
-        description: '持續關注及學習新技術的習慣，與時俱進的同時，也在專業領域上保持競爭力',
+        description: '持續學習新技術',
         icon: 'lucide:swatch-book'
       }
     ],
     links: [
       {
-        label: '點擊查看更多',
-        to: '#skills',
-        leadingIcon: 'lucide:mouse-pointer-click',
+        label: '看精選專案',
+        to: '#featured',
+        leadingIcon: 'lucide:arrow-down',
+        color: 'primary',
+        variant: 'solid',
+        size: 'xl'
+      },
+      {
+        label: '聯絡我',
+        to: '#contact',
+        leadingIcon: 'lucide:mail',
         color: 'neutral',
         variant: 'outline',
         size: 'xl'
       }
+    ],
+    stats: [
+      { value: '9+', label: '年開發經驗' },
+      { value: '6+', label: '專案' },
+      { value: '3', label: '職級' },
     ],
     avatar: profilePicture,
     contacts: {
@@ -64,8 +79,9 @@ export const resumeDataZh: ResumeState = {
             end: '2020',
           },
           descriptions: [
-            '與使用者討論需求並負責實作',
-            '維運公司系統',
+            '維運舊有 WinForm 系統',
+            '承接新系統的開發',
+            '非上班時間主動學習 MVC 網頁架構',
           ],
           technologies: ['WinForm', 'MySQL', 'Microsoft Office'],
         },
@@ -77,15 +93,11 @@ export const resumeDataZh: ResumeState = {
             end: '2024',
           },
           descriptions: [
-            '瞭解使用者手工作業流程，並將流程與功能系統化',
-            '學習新技術並應用於專案開發',
+            '將舊有 WinForm 系統轉換成 MVC 架構網頁系統',
+            '將前／後端常用的功能模組化',
+            '建立 Log 機制，加強後端異動紀錄追蹤',
           ],
           technologies: ['.Net Core 5', 'MSSQL', 'Nuxt2'],
-          achievements: [
-            '多個客製系統正式上線',
-            '自動化佈署各個系統',
-            '需求訪談到系統實作，可獨立完成',
-          ],
         },
         {
           icon: 'mdi:roman-numeral-3',
@@ -95,15 +107,11 @@ export const resumeDataZh: ResumeState = {
             end: '至今',
           },
           descriptions: [
-            '持續開發與維運專案',
-            '協助團隊成員解決技術問題',
-            '優化使用者體驗',
+            '導入 Microsoft Entra SSO',
+            '主動學習 AI 領域相關技術課程（Will 保哥 AI 相關課程，6 門）',
+            '維運與開發過程加入 AI 工作法，大幅縮短開發與除錯所需時間',
           ],
           technologies: ['.Net Core 8', 'MSSQL', 'Nuxt3', 'Azure DevOps'],
-          achievements: [
-            '建立前端、後端的開發模板，有效縮短開發時間',
-            '建立Log機制，後端加入異動紀錄追蹤(Entity Tracking)',
-          ],
         },
       ],
     },
@@ -163,6 +171,50 @@ export const resumeDataZh: ResumeState = {
   },
   projects: [
     {
+      name: '報價系統',
+      nameEn: 'Quotation System',
+      description:
+        '針對車用零組件新專案開發前期的成本評估作業，打造涵蓋立項承接、跨部門並行報價、進度回寫與標準成本表產出的單一協作平台。',
+      technologies: ['.Net 5', 'Nuxt 2', 'SQL Server', 'Oracle', 'Active Directory', 'NPOI'],
+      features: [],
+      featured: true,
+      tagline: '車用零組件新專案前期成本評估的跨部門協作平台，獨立全端開發。',
+      background:
+        '針對車用零組件新專案開發前期的成本評估作業，取代過去十餘個單位以多份 Excel 來回傳遞所造成的版本混亂、漏項與進度黑箱問題，打造涵蓋立項承接、跨部門並行報價、進度回寫與標準成本表產出的單一協作平台。',
+      metrics: [
+        { value: '265', label: '件專案立項' },
+        { value: '4,712', label: '筆跨部門報價任務（完成率 84.9%）' },
+        { value: '49', label: '位使用者，跨 10+ 部門、15 種角色' },
+        { value: '5 年+', label: '穩定運行' },
+      ],
+      highlights: [
+        {
+          label: '跨部門權限與並行協作流程',
+          description: '獨立設計並實作 106 支後端 API、42 個前端頁面與 36 張資料表，透過 RBAC（15 種角色）結合雙網域 AD 驗證與 JWT 認證機制，將單一工程 BOM 自動拆解分派至營業、採購、工機、試驗、生管、成本與前期工程等職能單位，涵蓋 11 大類成本報價。'
+        },
+        {
+          label: '複雜製造業商業邏輯與防呆',
+          description: '實作三頁籤 BOM Excel 深度解析與交叉檢核（比對 BOM、量檢具、夾治具／設備清單一致性，並於立項前攔截格式錯誤）；建置多維度計價邏輯（自製件金屬比重／毛重／步留率與最多 20 道沖壓工程費率計算、外包件依 5 類製程動態判定完成條件）；設計交易控制下的雙模式 BOM 改版報價繼承機制，於總成結構異動或件號替換時自動依件號比對繼承舊版已報價資料，大幅降低工程變更造成的重工。'
+        },
+        {
+          label: '跨異質企業系統整合',
+          description: '串接 PLM 中間資料庫雙向同步，自動帶入立項排程與評估單位，各單位報價齊全即自動結案並即時回寫完成狀態。'
+        },
+      ],
+      deepDive: [
+        '範本驅動動態報表匯出：以 NPOI 讀取標準成本表範本，依 BOM 筆數動態展開儲存格區塊、注入明細加總與跨工作表《分析總表》公式並強制重算。',
+      ],
+      deepDiveMetrics: [
+        '761 組總成件號',
+        '41,449 筆 BOM 零件明細',
+      ],
+      followUp: {
+        text: '基於本系統長期營運觀察，雖已解決跨部門協作與 PLM 閉環，但因舊件（延用件）仍高度仰賴人工至 Oracle EBS 查詢（系統自動匯入僅佔 8.8%），取得完整舊件報價仍需耗時 1～2 個月以上；因此後續另以 .NET 8 + Nuxt 3（Vue 3）建置二代「快速報價系統」，專攻前期即時取價與試算（兩系統獨立運作、資料不互通）。',
+        linkText: '查看快速報價系統',
+        linkTo: '#project-quick-quote',
+      },
+    },
+    {
       name: '快速報價系統',
       nameEn: 'Quickly Price Quotation Program',
       description:
@@ -171,7 +223,7 @@ export const resumeDataZh: ResumeState = {
         start: '2024-12',
         end: '2025-03',
       },
-      technologies: ['.Net 8', 'Nuxt 3'],
+      technologies: ['.Net 8', 'Nuxt 3', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
       features: [
         {
           label: '物料清單上傳',
@@ -186,6 +238,24 @@ export const resumeDataZh: ResumeState = {
           description: '套入廠內制式的報表，將每一個物料的成本進行彙整，同時提供大項目金額彙整'
         }
       ],
+      detailed: true,
+      tagline: '二代報價系統：舊件即時取價與標準化試算，3 個月內上線。',
+      background:
+        '與業務單位合力規劃，並於 3 個月內完成上線（核心手寫碼 96 檔、27 支 API、26 張資料表），鎖定舊有作業中延用件（舊件）高度仰賴人工查詢 Oracle EBS、完整舊件報價動輒耗時 1～2 個月以上的作業瓶頸；導入系統批次取價與標準化試算流程後，舊件報價最快可縮短至 1 週內完成。',
+      highlights: [
+        {
+          label: 'Oracle EBS 跨模組即時取價引擎',
+          description: '即時串接採購合約價、當日匯率、料件關稅／費率彈性欄位、途程工時與凍結成本；當單一料號存在多筆供應商價格時，自動透過 Sourcing Rule 預設供應商規則，篩選採用單價，並整合外部議價卡系統供應商主檔。'
+        },
+        {
+          label: '匯入溯源與全表稽核設計',
+          description: '實作 EBS 匯入防覆蓋、原始抓價快照留存，以及透過 Reflection 比對關鍵計價欄位自動標記「匯入後人工修正」；為核心業務與主檔配置 7 張全表異動稽核日誌（累計 3,140 筆紀錄）。'
+        },
+        {
+          label: '動態表單與報表自動化',
+          description: '相較一代分表架構，改以「單一寬表＋資料庫驅動 14 種動態 Vue 表單元件」統一承載 23 種報價來源，並以 NPOI 套版匯出含跨工作表動態公式之標準成本分析表。'
+        },
+      ],
     },
     {
       name: '鋼捲管理系統',
@@ -195,7 +265,7 @@ export const resumeDataZh: ResumeState = {
         start: '2022-08',
         end: '2023-10',
       },
-      technologies: ['.Net 6', 'Nuxt 2'],
+      technologies: ['.Net 6', 'Nuxt 2', 'Hangfire', 'Oracle EBS'],
       features: [
         {
           label: '跨系統整合資料',
@@ -209,6 +279,38 @@ export const resumeDataZh: ResumeState = {
           label: '彙整報表',
           description: '根據件號系統可即時抓取當月份相關資料, 並統整在推移表上, 便於採購人員查看資料',
         }
+      ],
+      featured: true,
+      tagline: '企業內部大宗原物料（鋼捲）採購管理系統，支援億元級採購、發票折讓、銀行押匯與信用狀額度控管。',
+      background:
+        '負責開發與長期維運企業內部大宗原物料（鋼捲）採購管理系統，支援億元級採購、發票折讓、銀行押匯與信用狀額度控管流程；以系統自動化取代人工查核與對帳，並避免高單價採購單據的人工鍵單風險。',
+      metrics: [
+        { value: '2,000+', label: '筆高單價 B2B 核心交易單據' },
+        { value: '4.6 萬+', label: '次自動化同步作業（成功率 99%+）' },
+        { value: '99%+', label: '押匯單據由系統自動拋轉開立' },
+        { value: '4 年+', label: '穩定運行' },
+      ],
+      highlights: [
+        {
+          label: '背景排程與供應商整合',
+          description: '建置 Hangfire 背景排程串接上游鋼鐵供應商 5 支 Web Service API，自動解析 80+ 欄位與 70+ 組規格對應規則，大幅減少人工查核與對帳成本。'
+        },
+        {
+          label: 'Oracle EBS ERP 介接',
+          description: '透過 Interface Table 與 Stored Procedure 自動化更新合約單價（BPA）並核發採購單（PO Release）。'
+        },
+        {
+          label: '押匯自動化',
+          description: '上線後 99%+ 押匯單據皆由系統自動拋轉開立，累計完成 180+ 次批次核發／600+ 筆採購明細，全數核准無誤。'
+        },
+      ],
+      deepDive: [
+        '發票與信用狀同步成功率達 100%。',
+      ],
+      deepDiveMetrics: [
+        '1.5 萬筆+ 月度採購預測明細',
+        '2400+ 料號主檔與多據點加工廠追蹤',
+        '99.75% 自動化',
       ],
     },
     {
@@ -405,4 +507,6 @@ export const resumeDataZh: ResumeState = {
       { name: '圖文生成', input: undefined, tools: undefined, outputLink: undefined },
     ],
   },
+  // 個人創作：以履歷內容創作的歌曲完成後再填入；為空時區塊不顯示
+  personalWorks: [],
 }

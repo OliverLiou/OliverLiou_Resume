@@ -1,107 +1,70 @@
 {
+  "common": {
+    "error": "An error occurred",
+    "loading": "Loading...",
+    "noData": "No data available"
+  },
+  "contact": {
+    "subtitle": "Feel free to reach out through any of the following channels",
+    "title": "Contact"
+  },
+  "experience": {
+    "present": "Present",
+    "title": "Work Experience"
+  },
+  "featured": {
+    "background": "Background",
+    "deepDive": "Engineering Deep Dive",
+    "deepDiveClose": "Collapse",
+    "followUp": "What Came Next",
+    "highlights": "Engineering Highlights",
+    "metrics": "Results",
+    "technologies": "Tech Stack"
+  },
+  "footer": {
+    "builtWith": "Built with Nuxt 4 & Nuxt UI",
+    "copyright": "© {year} {name}. All rights reserved."
+  },
+  "language": {
+    "en": "English",
+    "zh-tw": "繁體中文"
+  },
   "nav": {
-    "title": "Personal Resume",
     "about": "About Me",
-    "skills": "Skills",
+    "contact": "Contact",
     "experience": "Experience",
-    "projects": "Projects",
-    "education": "Education",
-    "ai": "AI Engineering"
+    "featured": "Featured Projects",
+    "personalCreation": "Personal Work",
+    "projects": "All Projects"
   },
-  "intro": {
-    "title": "About Me",
-    "contactTitle": "Contact Information",
-    "email": "Email",
-    "github": "GitHub",
-    "linkedin": "LinkedIn"
+  "personalCreation": {
+    "subtitle": "Personal work created with AI",
+    "title": "Personal Work"
   },
-  "skills": {
-    "title": "Skills",
-    "backend": "Backend Skills",
-    "frontend": "Frontend Skills",
-    "others": "Other Skills"
+  "project": {
+    "description": "Description",
+    "features": "Features",
+    "keyFeature": "Key Feature",
+    "ongoing": "Ongoing",
+    "period": "Period",
+    "technologies": "Technologies",
+    "title": "All Projects"
   },
   "section": {
     "about": "About Me",
-    "skills": "Skills",
+    "contact": "Contact",
     "experience": "Work Experience",
-    "projects": "Projects",
-    "education": "Education",
-    "ai": "AI Engineering"
-  },
-  "experience": {
-    "title": "Experience",
-    "period": "Period",
-    "description": "Description",
-    "technologies": "Technologies",
-    "achievements": "Achievements",
-    "present": "Present"
-  },
-  "project": {
-    "title": "Projects",
-    "period": "Period",
-    "description": "Description",
-    "technologies": "Technologies",
-    "features": "Features",
-    "ongoing": "Ongoing"
-  },
-  "education": {
-    "title": "Education",
-    "period": "Period",
-    "degree": "Degree",
-    "thesis": "Thesis",
-    "viewThesis": "View Thesis"
-  },
-  "ai": {
-    "caseStudy": "AI Case Studies",
-    "tabs": {
-      "agents": "Custom Agents",
-      "specDriven": "Spec-Driven Dev Flow",
-      "knowledge": "Knowledge & Content"
-    },
-    "agents": {
-      "demo": "Demo",
-      "sourceFile": "View Source File",
-      "demoComingSoon": "Demo coming soon",
-      "conventionalCommitsDesc": "Generates standardized Git commit messages following the Conventional Commits 1.0.0 spec — enabling semantic versioning, automated changelogs, and a clear, machine-readable project history.",
-      "vueDocDesc": "Analyzes Vue/Nuxt file logic and generates standardized technical Markdown documentation."
-    },
-    "stepper": {
-      "prev": "Previous",
-      "next": "Next"
-    },
-    "spec": {
-      "artifact": "Artifact",
-      "viewImpl": "View Implementation",
-      "docComingSoon": "Document coming soon",
-      "previewComingSoon": "Preview coming soon"
-    },
-    "knowledge": {
-      "input": "Input",
-      "tools": "Tools Used",
-      "output": "Output"
-    }
-  },
-  "footer": {
-    "copyright": "© {year} {name}. All rights reserved.",
-    "builtWith": "Built with Nuxt 4 & Nuxt UI"
-  },
-  "theme": {
-    "light": "Light Mode",
-    "dark": "Dark Mode",
-    "system": "System"
-  },
-  "language": {
-    "zh-tw": "繁體中文",
-    "en": "English"
+    "featured": "Featured Projects",
+    "personalCreation": "Personal Work",
+    "projects": "All Projects"
   },
   "settings": {
     "language": "Language",
     "theme": "Theme"
   },
-  "common": {
-    "loading": "Loading...",
-    "error": "An error occurred",
-    "noData": "No data available"
+  "theme": {
+    "dark": "Dark Mode",
+    "light": "Light Mode",
+    "system": "System"
   }
 }

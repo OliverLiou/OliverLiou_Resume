@@ -1,107 +1,70 @@
 {
+  "common": {
+    "error": "發生錯誤",
+    "loading": "載入中...",
+    "noData": "暫無資料"
+  },
+  "contact": {
+    "subtitle": "歡迎透過以下方式與我聯繫",
+    "title": "聯絡方式"
+  },
+  "experience": {
+    "present": "至今",
+    "title": "工作經歷"
+  },
+  "featured": {
+    "background": "專案背景",
+    "deepDive": "深入了解工程實作",
+    "deepDiveClose": "收合",
+    "followUp": "後續架構延伸",
+    "highlights": "核心工程實作",
+    "metrics": "營運實績",
+    "technologies": "技術棧"
+  },
+  "footer": {
+    "builtWith": "使用 Nuxt 4 與 Nuxt UI 建立",
+    "copyright": "© {year} {name}. 版權所有。"
+  },
+  "language": {
+    "en": "English",
+    "zh-tw": "繁體中文"
+  },
   "nav": {
-    "title": "個人履歷",
     "about": "關於我",
-    "skills": "專業技能",
+    "contact": "聯絡方式",
     "experience": "工作經歷",
-    "projects": "專案經驗",
-    "education": "教育背景",
-    "ai": "AI 工程"
+    "featured": "精選專案",
+    "personalCreation": "個人創作",
+    "projects": "專案一覽"
   },
-  "intro": {
-    "title": "關於我",
-    "contactTitle": "聯絡方式",
-    "email": "Email",
-    "github": "GitHub",
-    "linkedin": "LinkedIn"
+  "personalCreation": {
+    "subtitle": "用 AI 協作完成的個人創作",
+    "title": "個人創作"
   },
-  "skills": {
-    "title": "專業技能",
-    "backend": "後端技能",
-    "frontend": "前端技能",
-    "others": "其他技能"
+  "project": {
+    "description": "專案描述",
+    "features": "主要功能",
+    "keyFeature": "關鍵功能",
+    "ongoing": "持續更新中",
+    "period": "專案期間",
+    "technologies": "使用技術",
+    "title": "專案一覽"
   },
   "section": {
     "about": "關於我",
-    "skills": "專業技能",
+    "contact": "聯絡方式",
     "experience": "工作經歷",
-    "projects": "專案經驗",
-    "education": "教育背景",
-    "ai": "AI 工程"
-  },
-  "experience": {
-    "title": "工作經歷",
-    "period": "任職期間",
-    "description": "工作描述",
-    "technologies": "使用技術",
-    "achievements": "主要成就",
-    "present": "至今"
-  },
-  "project": {
-    "title": "專案經驗",
-    "period": "專案期間",
-    "description": "專案描述",
-    "technologies": "使用技術",
-    "features": "主要功能",
-    "ongoing": "持續更新中"
-  },
-  "education": {
-    "title": "教育背景",
-    "period": "就學期間",
-    "degree": "學歷",
-    "thesis": "論文",
-    "viewThesis": "查看論文"
-  },
-  "ai": {
-    "caseStudy": "AI 實務案例",
-    "tabs": {
-      "agents": "自訂代理人",
-      "specDriven": "規格驅動開發流程",
-      "knowledge": "知識整理與內容產出"
-    },
-    "agents": {
-      "demo": "範例展示",
-      "sourceFile": "查看原始檔案",
-      "demoComingSoon": "範例展示即將推出",
-      "conventionalCommitsDesc": "依照 Conventional Commits 1.0.0 規範自動生成標準化的 Git commit 訊息，助力語意化版本控制、自動化 changelog 產出，讓專案歷程清晰且易於機器解析。",
-      "vueDocDesc": "分析 Vue/Nuxt 檔案邏輯並產出標準化的技術Markdown文件 "
-    },
-    "stepper": {
-      "prev": "上一步",
-      "next": "下一步"
-    },
-    "spec": {
-      "artifact": "Artifact",
-      "viewImpl": "查看成品",
-      "docComingSoon": "文件準備中",
-      "previewComingSoon": "成品圖片準備中"
-    },
-    "knowledge": {
-      "input": "Input",
-      "tools": "使用工具",
-      "output": "成品"
-    }
-  },
-  "footer": {
-    "copyright": "© {year} {name}. 版權所有。",
-    "builtWith": "使用 Nuxt 4 與 Nuxt UI 建立"
-  },
-  "theme": {
-    "light": "淺色模式",
-    "dark": "深色模式",
-    "system": "跟隨系統"
-  },
-  "language": {
-    "zh-tw": "繁體中文",
-    "en": "English"
+    "featured": "精選專案",
+    "personalCreation": "個人創作",
+    "projects": "專案一覽"
   },
   "settings": {
     "language": "語言",
     "theme": "主題"
   },
-  "common": {
-    "loading": "載入中...",
-    "error": "發生錯誤",
-    "noData": "暫無資料"
+  "theme": {
+    "dark": "深色模式",
+    "light": "淺色模式",
+    "system": "跟隨系統"
   }
 }

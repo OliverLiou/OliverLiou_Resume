@@ -19,33 +19,48 @@ export const resumeDataEn: ResumeState = {
   profile: {
     name: 'Oliver Liou',
     title: 'Senior Engineer',
-    description: 'Senior Software Engineer with 8+ years of experience, specializing in building enterprise web applications.',
+    role: 'Senior Software Engineer',
+    headline: 'A software engineer who keeps learning',
+    description: '9+ years of enterprise system development experience, focused on full-stack development, system integration and business process digitalization, and continuously exploring better technologies and ways of working.',
     features: [
       {
         title: 'Coding Habits',
-        description: 'I value the "long-term health" of the project and strive to write code that "I or my colleagues can easily understand" three months later.',
+        description: 'Write code that is still readable three months later.',
         icon: 'lucide:folder-code'
       },
       {
         title: "Ownership",
-        description: "Capable of independently handling the entire lifecycle from requirement analysis and implementation to automated deployment, proactively reporting progress and ensuring final delivery.",
+        description: "Own the full cycle, from requirements to deployment.",
         icon: "lucide:target"
       },
       {
         title: 'Continuous Learning',
-        description: 'I maintain a habit of continuously monitoring and learning new technologies to stay competitive in the professional field while keeping up with the times.',
+        description: 'Keep learning new technologies.',
         icon: 'lucide:swatch-book'
       }
     ],
     links: [
       {
-        label: 'View Skills',
-        to: '#skills',
-        leadingIcon: 'lucide:mouse-pointer-click',
+        label: 'View Featured Projects',
+        to: '#featured',
+        leadingIcon: 'lucide:arrow-down',
+        color: 'primary',
+        variant: 'solid',
+        size: 'xl'
+      },
+      {
+        label: 'Contact Me',
+        to: '#contact',
+        leadingIcon: 'lucide:mail',
         color: 'neutral',
         variant: 'outline',
         size: 'xl'
       }
+    ],
+    stats: [
+      { value: '9+', label: 'Years of Experience' },
+      { value: '6+', label: 'Projects' },
+      { value: '3', label: 'Roles' },
     ],
     avatar: profilePicture,
     contacts: {
@@ -67,8 +82,9 @@ export const resumeDataEn: ResumeState = {
             end: '2020',
           },
           descriptions: [
-            'Discussed requirements with users and responsible for implementation.',
-            'Maintained company systems.',
+            'Maintained legacy WinForm systems.',
+            'Took on new system development.',
+            'Learned the MVC web architecture outside working hours.',
           ],
           technologies: ['WinForm', 'MySQL', 'Microsoft Office'],
         },
@@ -80,15 +96,11 @@ export const resumeDataEn: ResumeState = {
             end: '2024',
           },
           descriptions: [
-            'Analyzed user manual workflows and systematized processes and functions.',
-            'Learned new technologies and applied them to project development.',
+            'Migrated legacy WinForm systems to MVC web applications.',
+            'Modularized commonly used frontend and backend functions.',
+            'Built a logging mechanism to strengthen backend change tracking.',
           ],
           technologies: ['.Net Core 5', 'MSSQL', 'Nuxt2'],
-          achievements: [
-            'Successfully launched multiple custom systems.',
-            'Automated the deployment of various systems.',
-            'Independently completed tasks from requirement interviews to system implementation.',
-          ],
         },
         {
           icon: 'mdi:roman-numeral-3',
@@ -98,15 +110,11 @@ export const resumeDataEn: ResumeState = {
             end: 'Present',
           },
           descriptions: [
-            'Continuously developing and maintaining projects.',
-            'Assisting team members in resolving technical issues.',
-            'Optimizing user experience.',
+            'Introduced Microsoft Entra SSO.',
+            'Took AI courses (Will Bao-Ge’s AI courses, 6 courses).',
+            'Applied an AI-assisted workflow to development and maintenance, greatly shortening development and debugging time.',
           ],
           technologies: ['.Net Core 8', 'MSSQL', 'Nuxt3', 'Azure DevOps'],
-          achievements: [
-            'Established frontend and backend development templates, effectively reducing development time.',
-            'Implemented a logging mechanism, adding Entity Tracking to the backend.',
-          ],
         },
       ],
     },
@@ -166,6 +174,50 @@ export const resumeDataEn: ResumeState = {
   },
   projects: [
     {
+      name: 'Quotation System',
+      nameEn: 'Quotation System',
+      description:
+        'A single collaboration platform covering project initiation, cross-department parallel quoting, progress write-back and standard cost sheet generation for pre-development cost estimation of automotive component projects.',
+      technologies: ['.Net 5', 'Nuxt 2', 'SQL Server', 'Oracle', 'Active Directory', 'NPOI'],
+      features: [],
+      featured: true,
+      tagline: 'A cross-department collaboration platform for pre-development cost estimation of automotive component projects, built independently full-stack.',
+      background:
+        'For pre-development cost estimation of new automotive component projects, this replaced a workflow where more than ten departments passed multiple Excel files back and forth, causing version chaos, omissions and opaque progress. It is a single collaboration platform covering project initiation, cross-department parallel quoting, progress write-back and standard cost sheet generation.',
+      metrics: [
+        { value: '265', label: 'Project initiations' },
+        { value: '4,712', label: 'Cross-department quoting tasks (84.9% completed)' },
+        { value: '49', label: 'Users across 10+ departments and 15 roles' },
+        { value: '5+ yrs', label: 'In stable operation' },
+      ],
+      highlights: [
+        {
+          label: 'Cross-department permissions and parallel collaboration',
+          description: 'Independently designed and implemented 106 backend APIs, 42 frontend pages and 36 tables. RBAC (15 roles) combined with dual-domain AD authentication and JWT splits a single engineering BOM automatically across sales, procurement, tooling, testing, production control, costing and pre-engineering, covering 11 cost categories.'
+        },
+        {
+          label: 'Complex manufacturing logic and safeguards',
+          description: 'Built three-tab BOM Excel deep parsing and cross-checks (matching BOM, gauges and fixture/equipment lists, blocking format errors before initiation); multi-dimensional pricing logic (in-house parts by metal density, gross weight and yield, with up to 20 stamping process rates; outsourced parts by 5 process types with dynamic completion rules); and a transaction-controlled dual-mode BOM revision quoting inheritance mechanism that carries forward previously quoted data by part number when structures change or parts are replaced, greatly reducing rework from engineering changes.'
+        },
+        {
+          label: 'Cross-system integration',
+          description: 'Two-way sync with the PLM staging database automatically brings in initiation schedules and evaluation units; once all units finish quoting, the case closes automatically and its status is written back in real time.'
+        },
+      ],
+      deepDive: [
+        'Template-driven dynamic report export: reads the standard cost sheet template with NPOI, expands cell blocks dynamically by BOM line count, injects line totals and cross-sheet “Analysis Summary” formulas, and forces recalculation.',
+      ],
+      deepDiveMetrics: [
+        '761 assembly part numbers',
+        '41,449 BOM lines',
+      ],
+      followUp: {
+        text: 'Long-term operation showed that while cross-department collaboration and the PLM loop were solved, carried-over (legacy) parts still relied heavily on manual Oracle EBS lookups (only 8.8% auto-imported), taking 1–2+ months for a complete legacy-part quote. A second-generation “Quick Quotation System” was therefore built with .NET 8 + Nuxt 3 (Vue 3) for upfront real-time pricing and estimation. The two systems run independently with no data interchange.',
+        linkText: 'View Quick Quotation System',
+        linkTo: '#project-quick-quote',
+      },
+    },
+    {
       name: 'Quickly Price Quotation Program',
       nameEn: 'Quickly Price Quotation Program',
       description:
@@ -174,7 +226,7 @@ export const resumeDataEn: ResumeState = {
         start: '2024-12',
         end: '2025-03',
       },
-      technologies: ['.Net 8', 'Nuxt 3'],
+      technologies: ['.Net 8', 'Nuxt 3', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
       features: [
         {
           label: 'BOM Upload',
@@ -189,6 +241,24 @@ export const resumeDataEn: ResumeState = {
           description: 'Applies standard factory reports to consolidate costs for each material, while also providing a summary of major item amounts.'
         }
       ],
+      detailed: true,
+      tagline: 'Second-generation quotation system: real-time pricing for legacy parts, launched within 3 months.',
+      background:
+        'Planned with the business unit and launched within 3 months (96 core hand-written files, 27 APIs, 26 tables). It targets the bottleneck where legacy parts required manual Oracle EBS lookups and a complete legacy-part quote could take 1–2+ months; with batch pricing and a standardized estimation flow, a legacy-part quote can now be completed within 1 week at the fastest.',
+      highlights: [
+        {
+          label: 'Oracle EBS cross-module real-time pricing engine',
+          description: 'Fetches purchase contract prices, same-day exchange rates, tariff/fee flex fields, routing hours and frozen costs in real time; when a part has multiple supplier prices, it selects one automatically via Sourcing Rule default-supplier rules and integrates the external bargaining-card supplier master.'
+        },
+        {
+          label: 'Import traceability and full-table audit design',
+          description: 'EBS import overwrite protection, snapshots of original fetched prices, and Reflection-based comparison of key pricing fields to auto-flag “manually edited after import”; 7 full-table audit logs for core business and master data (3,140 records).'
+        },
+        {
+          label: 'Dynamic forms and report automation',
+          description: 'Replacing the first generation’s split-table design, a “single wide table + 14 database-driven dynamic Vue form components” now carries 23 quote sources, and NPOI exports standard cost analysis sheets with cross-sheet dynamic formulas.'
+        },
+      ],
     },
     {
       name: 'Steel Coil Management System',
@@ -198,7 +268,7 @@ export const resumeDataEn: ResumeState = {
         start: '2022-08',
         end: '2023-10',
       },
-      technologies: ['.Net 6', 'Nuxt 2'],
+      technologies: ['.Net 6', 'Nuxt 2', 'Hangfire', 'Oracle EBS'],
       features: [
         {
           label: 'Cross-System Data Integration',
@@ -212,6 +282,38 @@ export const resumeDataEn: ResumeState = {
           label: 'Consolidated Reports',
           description: 'The system can instantly grab relevant data for the current month based on part numbers and consolidate it into a progression chart for easy viewing by purchasing personnel.',
         }
+      ],
+      featured: true,
+      tagline: 'Enterprise steel coil procurement management, covering hundred-million-scale purchasing, invoice allowances, bank negotiation and letter-of-credit limits.',
+      background:
+        'Developed and long maintained the enterprise steel coil procurement management system, supporting hundred-million-scale purchasing, invoice allowances, bank negotiation and letter-of-credit limit control; system automation replaces manual checking and reconciliation and avoids manual entry risk on high-value purchase documents.',
+      metrics: [
+        { value: '2,000+', label: 'High-value B2B core documents' },
+        { value: '46,000+', label: 'Automated sync runs (99%+ success)' },
+        { value: '99%+', label: 'Negotiation documents auto-issued by the system' },
+        { value: '4+ yrs', label: 'In stable operation' },
+      ],
+      highlights: [
+        {
+          label: 'Background scheduling and supplier integration',
+          description: 'Built Hangfire background jobs calling the upstream steel supplier’s 5 Web Service APIs, auto-parsing 80+ fields and 70+ specification mapping rules, greatly reducing manual checking and reconciliation.'
+        },
+        {
+          label: 'Oracle EBS ERP integration',
+          description: 'Automatically updates contract prices (BPA) and issues purchase orders (PO Release) via Interface Tables and Stored Procedures.'
+        },
+        {
+          label: 'Negotiation automation',
+          description: 'After launch, 99%+ of negotiation documents are auto-issued by the system, with 180+ batch issuances and 600+ purchase lines completed, all approved without error.'
+        },
+      ],
+      deepDive: [
+        'Invoice and letter-of-credit sync success rate reached 100%.',
+      ],
+      deepDiveMetrics: [
+        '15,000+ monthly purchase forecast lines',
+        '2,400+ part masters with multi-site processing plant tracking',
+        '99.75% automated',
       ],
     },
     {
@@ -408,4 +510,6 @@ export const resumeDataEn: ResumeState = {
       { name: 'Image & Content Generation', input: undefined, tools: undefined, outputLink: undefined },
     ],
   },
+  // Personal creation: add the resume-based song here once it is ready; the section stays hidden while empty
+  personalWorks: [],
 }

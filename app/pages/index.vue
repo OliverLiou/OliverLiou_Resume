@@ -1,23 +1,28 @@
 <template>
   <div>
     <IntroSection />
-    <SkillsSection />
-    <AiSection />
-    <ExperienceSection />
+    <FeaturedProjectsSection />
     <ProjectsSection />
-    <EducationSection />
+    <ExperienceSection />
+    <PersonalCreationSection v-if="hasPersonalWorks" />
+    <ContactSection />
   </div>
 </template>
 
 <script setup lang="ts">
+import { useResumeStore } from '~/stores/resume'
+
 // SEO Meta
 useHead({
   title: '劉亦剛 - 資深工程師',
   meta: [
     {
       name: 'description',
-      content: '擁有多年全端開發經驗，專注於系統開發與維運，熟悉 .NET Core、Vue.js/Nuxt.js 技術。',
+      content: '累積 9+ 年企業系統開發經驗，主要專注於全端開發、系統整合與業務流程數位化。',
     },
   ],
 })
+
+const resumeStore = useResumeStore()
+const hasPersonalWorks = computed(() => resumeStore.personalWorks.length > 0)
 </script>

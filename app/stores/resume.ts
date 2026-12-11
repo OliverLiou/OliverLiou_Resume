@@ -14,6 +14,7 @@ export const useResumeStore = defineStore('resume', () => {
   const skills = computed(() => resumeData.value.skills)
   const projects = computed(() => resumeData.value.projects)
   const education = computed(() => resumeData.value.education)
+  const personalWorks = computed(() => resumeData.value.personalWorks)
 
   // Getters (now computed)
   const sortedExperiences = computed(() => {
@@ -22,13 +23,17 @@ export const useResumeStore = defineStore('resume', () => {
   })
 
   const sortedProjects = computed(() => {
-    // 專案按開始時間降序排序（最新到最舊）
+    // 專案按開始時間降序排序（最新到最舊）；無期間者排最後
     return [...projects.value].sort((a, b) => {
-      const aStart = a.period.start.replace('-', '')
-      const bStart = b.period.start.replace('-', '')
+      const aStart = (a.period?.start || '').replace('-', '')
+      const bStart = (b.period?.start || '').replace('-', '')
       return bStart.localeCompare(aStart)
     })
   })
+
+  const featuredProjects = computed(() => projects.value.filter(p => p.featured))
+
+  const listedProjects = computed(() => sortedProjects.value.filter(p => !p.featured))
 
   const sortedEducation = computed(() => {
     // 教育背景已按時間排序
@@ -45,10 +50,13 @@ export const useResumeStore = defineStore('resume', () => {
     projects,
     education,
     aiApplication,
+    personalWorks,
 
     // Getters
     sortedExperiences,
     sortedProjects,
-    sortedEducation
+    sortedEducation,
+    featuredProjects,
+    listedProjects
   }
 })
