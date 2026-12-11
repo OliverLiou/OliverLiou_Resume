@@ -6,6 +6,14 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules:['@nuxt/ui', '@nuxt/icon', '@nuxtjs/i18n', '@pinia/nuxt', '@nuxtjs/mdc'],
   css: ['~/assets/css/main.css'],
+  // Bundle icons into the client so the static site does not depend on the Iconify API at runtime
+  icon: {
+    clientBundle: {
+      scan: true,
+      // Icons referenced from data files are not covered by the scan
+      icons: ['mdi:roman-numeral-1', 'mdi:roman-numeral-2', 'mdi:roman-numeral-3'],
+    },
+  },
   vite: {
     plugins: [
       tailwindcss(),

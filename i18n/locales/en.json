@@ -58,6 +58,28 @@
     "personalCreation": "Personal Work",
     "projects": "All Projects"
   },
+  "sectionHeader": {
+    "contact": {
+      "eyebrow": "Contact",
+      "intro": "Feel free to reach out through any of the following channels."
+    },
+    "experience": {
+      "eyebrow": "Experience",
+      "intro": "Nine years at one company, from maintaining legacy systems to leading new ones."
+    },
+    "featured": {
+      "eyebrow": "Featured",
+      "intro": "Two long-running enterprise systems used across departments."
+    },
+    "personalCreation": {
+      "eyebrow": "Personal",
+      "intro": "Personal work created with AI"
+    },
+    "projects": {
+      "eyebrow": "Projects",
+      "intro": "Other systems and tools I have built."
+    }
+  },
   "settings": {
     "language": "Language",
     "theme": "Theme"

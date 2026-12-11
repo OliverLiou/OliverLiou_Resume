@@ -2,17 +2,14 @@
   <div>
     <UApp>
       <AppHeader />
-      
+
       <UMain>
         <NuxtLayout>
-          <UContainer>
-            <NuxtPage />
-          </UContainer>
-
+          <NuxtPage />
         </NuxtLayout>
       </UMain>
 
-    <AppFooter />
+      <AppFooter />
     </UApp>
   </div>
 </template>

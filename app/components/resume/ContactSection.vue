@@ -1,26 +1,29 @@
 <template>
-  <section id="contact" class="py-16">
-    <h2 class="text-center text-3xl font-bold text-default">
-      {{ t('section.contact') }}
-    </h2>
-    <p class="mt-3 text-center text-base text-muted">
-      {{ t('contact.subtitle') }}
-    </p>
-
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <UButton
-        v-for="link in socialLinks"
-        :key="link.name"
-        :icon="link.icon"
-        :to="link.href"
-        :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
-        :aria-label="link.ariaLabel"
-        :label="link.name"
-        color="neutral"
-        variant="outline"
-        size="xl"
+  <section id="contact" class="bg-inverted">
+    <UContainer class="max-w-5xl py-16 sm:py-20">
+      <SectionHeader
+        inverted
+        :eyebrow="t('sectionHeader.contact.eyebrow')"
+        :title="t('section.contact')"
+        :intro="t('sectionHeader.contact.intro')"
       />
-    </div>
+
+      <div class="flex flex-wrap gap-3">
+        <UButton
+          v-for="link in socialLinks"
+          :key="link.name"
+          :icon="link.icon"
+          :to="link.href"
+          :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
+          :aria-label="link.ariaLabel"
+          :label="link.name"
+          color="neutral"
+          variant="outline"
+          size="lg"
+          :ui="{ base: 'bg-transparent text-inverted ring-white/30 hover:bg-white/10 dark:ring-black/30 dark:hover:bg-black/10' }"
+        />
+      </div>
+    </UContainer>
   </section>
 </template>
 

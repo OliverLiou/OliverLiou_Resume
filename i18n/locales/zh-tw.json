@@ -58,6 +58,28 @@
     "personalCreation": "個人創作",
     "projects": "專案一覽"
   },
+  "sectionHeader": {
+    "contact": {
+      "eyebrow": "Contact",
+      "intro": "歡迎透過以下方式與我聯繫"
+    },
+    "experience": {
+      "eyebrow": "Experience",
+      "intro": "九年在同一家公司，從維護舊系統到主導新系統開發。"
+    },
+    "featured": {
+      "eyebrow": "Featured Projects",
+      "intro": "兩個長期運行、跨部門使用的企業系統。"
+    },
+    "personalCreation": {
+      "eyebrow": "Personal Work",
+      "intro": "用 AI 協作完成的個人創作"
+    },
+    "projects": {
+      "eyebrow": "All Projects",
+      "intro": "其他參與過的系統與工具。"
+    }
+  },
   "settings": {
     "language": "語言",
     "theme": "主題"

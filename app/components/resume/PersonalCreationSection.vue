@@ -1,35 +1,36 @@
 <template>
-  <section v-if="personalWorks.length" id="personal-creation" class="py-16">
-    <h2 class="text-center text-3xl font-bold text-default">
-      {{ t('section.personalCreation') }}
-    </h2>
-    <p class="mt-3 text-center text-base text-muted">
-      {{ t('personalCreation.subtitle') }}
-    </p>
+  <section v-if="personalWorks.length" id="personal-creation" class="bg-default">
+    <UContainer class="max-w-5xl py-16 sm:py-20">
+      <SectionHeader
+        :eyebrow="t('sectionHeader.personalCreation.eyebrow')"
+        :title="t('section.personalCreation')"
+        :intro="t('sectionHeader.personalCreation.intro')"
+      />
 
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      <article
-        v-for="work in personalWorks"
-        :key="work.title"
-        class="overflow-hidden rounded-xl border border-default bg-elevated"
-      >
-        <video
-          v-if="work.videoUrl"
-          :src="work.videoUrl"
-          controls
-          preload="metadata"
-          class="aspect-video w-full bg-black"
-        />
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-default">
-            {{ work.title }}
-          </h3>
-          <p class="mt-2 text-base text-muted">
-            {{ work.description }}
-          </p>
-        </div>
-      </article>
-    </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article
+          v-for="work in personalWorks"
+          :key="work.title"
+          class="overflow-hidden rounded-xl border border-default bg-muted"
+        >
+          <video
+            v-if="work.videoUrl"
+            :src="work.videoUrl"
+            controls
+            preload="metadata"
+            class="aspect-video w-full bg-black"
+          />
+          <div class="p-6">
+            <h3 class="text-xl font-bold tracking-tight text-default">
+              {{ work.title }}
+            </h3>
+            <p class="mt-2 text-base leading-7 text-muted">
+              {{ work.description }}
+            </p>
+          </div>
+        </article>
+      </div>
+    </UContainer>
   </section>
 </template>
 

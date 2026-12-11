@@ -1,63 +1,75 @@
 <template>
-  <section id="projects" class="bg-elevated py-16">
-    <div class="container mx-auto px-4">
-      <h2 class="mb-8 text-center text-3xl font-bold text-default">
-        {{ t('section.projects') }}
-      </h2>
+  <section id="projects" class="bg-default">
+    <UContainer class="max-w-5xl py-16 sm:py-20">
+      <SectionHeader
+        :eyebrow="t('sectionHeader.projects.eyebrow')"
+        :title="t('section.projects')"
+        :intro="t('sectionHeader.projects.intro')"
+      />
 
-      <div v-if="listedProjects.length" class="space-y-8">
-        <!-- Detailed card: second-generation quotation system -->
-        <div
-          v-for="project in detailedProjects"
+      <div v-if="listedProjects.length" class="divide-y divide-default">
+        <article
+          v-for="project in listedProjects"
           :id="project.name === '快速報價系統' || project.name === 'Quickly Price Quotation Program' ? 'project-quick-quote' : undefined"
           :key="project.name"
+          class="py-8 first:pt-0 last:pb-0"
         >
-          <FeaturedProjectCard :project="project" />
-        </div>
-
-        <!-- Compact cards -->
-        <div class="grid gap-6 md:grid-cols-2">
-          <article
-            v-for="project in compactProjects"
-            :key="project.name"
-            class="rounded-xl border border-default bg-default p-6"
-          >
-            <h3 class="text-xl font-bold text-default">
+          <!-- Name + period -->
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 class="text-lg font-bold tracking-tight text-default">
               {{ project.name }}
             </h3>
-            <p v-if="project.period" class="mt-1 flex items-center gap-1 text-sm text-muted">
-              <UIcon name="lucide:calendar" class="size-4" />
+            <span v-if="project.period" class="text-sm text-muted">
               {{ formatPeriod(project.period) }}
+            </span>
+          </div>
+
+          <!-- One-line summary -->
+          <p class="mt-1.5 max-w-3xl text-base leading-7 text-muted">
+            {{ project.tagline || project.description }}
+          </p>
+
+          <!-- Tech stack -->
+          <div v-if="project.technologies?.length" class="mt-3 flex flex-wrap gap-1.5">
+            <UBadge
+              v-for="tech in project.technologies"
+              :key="tech"
+              :label="tech"
+              variant="subtle"
+              color="neutral"
+              size="sm"
+            />
+          </div>
+
+          <!-- Detailed project: background, one-line highlights, deep dive -->
+          <template v-if="project.detailed">
+            <p v-if="project.background" class="mt-4 max-w-3xl text-base leading-7 text-default">
+              {{ project.background }}
             </p>
-            <p class="mt-3 text-base text-default">
-              {{ project.description }}
-            </p>
-            <div v-if="project.technologies?.length" class="mt-3 flex flex-wrap gap-1.5">
-              <UBadge
-                v-for="tech in project.technologies"
-                :key="tech"
-                :label="tech"
-                variant="outline"
-                color="neutral"
-                size="md"
-              />
-            </div>
-            <div v-if="project.features?.length" class="mt-4">
-              <h4 class="text-sm font-semibold text-muted">
-                {{ t('project.keyFeature') }}
-              </h4>
-              <p class="mt-1 text-base text-default">
-                <strong>{{ project.features[0].label }}：</strong>{{ project.features[0].description }}
-              </p>
-            </div>
-          </article>
-        </div>
+            <ProjectHighlights
+              v-if="project.highlights?.length"
+              :highlights="project.highlights"
+              class="mt-4"
+            />
+            <ProjectDeepDive
+              v-if="project.deepDive?.length"
+              :items="project.deepDive"
+              :metrics="project.deepDiveMetrics"
+              class="mt-5"
+            />
+          </template>
+
+          <!-- Compact project: key feature -->
+          <p v-else-if="project.features?.length" class="mt-3 max-w-3xl text-base leading-7 text-default">
+            <strong>{{ project.features[0].label }}：</strong>{{ project.features[0].description }}
+          </p>
+        </article>
       </div>
 
-      <p v-else class="text-center text-muted">
+      <p v-else class="text-muted">
         {{ t('common.noData') }}
       </p>
-    </div>
+    </UContainer>
   </section>
 </template>
 
@@ -69,8 +81,6 @@ const { t } = useI18n()
 const resumeStore = useResumeStore()
 
 const listedProjects = computed(() => resumeStore.listedProjects)
-const detailedProjects = computed(() => listedProjects.value.filter(p => p.detailed))
-const compactProjects = computed(() => listedProjects.value.filter(p => !p.detailed))
 
 const formatPeriod = (period: Period) => `${period.start} ~ ${period.end}`
 </script>

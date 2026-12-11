@@ -1,16 +1,17 @@
 <template>
-  <USeparator icon="i-heroicons-user" type="dashed" class="h-px" />
-
-  <UFooter>
+  <UFooter
+    class="border-t border-white/10 bg-inverted dark:border-black/10"
+    :ui="{ container: 'max-w-5xl' }"
+  >
     <!-- Left: Copyright -->
     <template #left>
-      <p class="text-muted text-sm">
+      <p class="text-sm text-inverted/80">
         {{ t('footer.copyright', { year: currentYear, name: profile?.name || '' }) }}
       </p>
     </template>
 
     <!-- Center: Built with info -->
-    <div class="text-xs text-muted">
+    <div class="text-xs text-inverted/50">
       {{ t('footer.builtWith') }}
     </div>
 
@@ -25,6 +26,7 @@
         :to="link.href"
         :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
         :aria-label="link.ariaLabel"
+        :ui="{ base: 'text-inverted/80 hover:bg-white/10 hover:text-inverted dark:hover:bg-black/10' }"
       />
     </template>
   </UFooter>

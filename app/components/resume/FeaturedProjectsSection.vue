@@ -1,19 +1,23 @@
 <template>
-  <section id="featured" class="py-16">
-    <h2 class="mb-8 text-center text-3xl font-bold text-default">
-      {{ t('section.featured') }}
-    </h2>
-
-    <div v-if="featuredProjects.length" class="space-y-8">
-      <FeaturedProjectCard
-        v-for="project in featuredProjects"
-        :key="project.name"
-        :project="project"
+  <section id="featured" class="bg-elevated">
+    <UContainer class="max-w-5xl py-16 sm:py-20">
+      <SectionHeader
+        :eyebrow="t('sectionHeader.featured.eyebrow')"
+        :title="t('section.featured')"
+        :intro="t('sectionHeader.featured.intro')"
       />
-    </div>
-    <p v-else class="text-center text-muted">
-      {{ t('common.noData') }}
-    </p>
+
+      <div v-if="featuredProjects.length" class="space-y-6">
+        <FeaturedProjectCard
+          v-for="project in featuredProjects"
+          :key="project.name"
+          :project="project"
+        />
+      </div>
+      <p v-else class="text-muted">
+        {{ t('common.noData') }}
+      </p>
+    </UContainer>
   </section>
 </template>
 

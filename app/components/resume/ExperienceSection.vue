@@ -1,50 +1,51 @@
 <template>
-  <section id="experience" class="py-16">
-    <h2 class="mb-8 text-center text-3xl font-bold text-default">
-      {{ t('section.experience') }}
-    </h2>
+  <section id="experience" class="bg-muted">
+    <UContainer class="max-w-5xl py-16 sm:py-20">
+      <SectionHeader
+        :eyebrow="t('sectionHeader.experience.eyebrow')"
+        :title="t('section.experience')"
+        :intro="t('sectionHeader.experience.intro')"
+      />
 
-    <div v-if="experiences && experiences.length > 0" class="flex justify-center">
-      <UPageCard v-for="exp in experiences" :key="exp.company" variant="naked">
-        <template #header>
-          <div class="flex items-center justify-center">
-            <img
-              :src="exp.logo"
-              :alt="`${exp.company} logo`"
-              class="h-8 w-8 object-contain md:h-12 md:w-12"
-            >
-            <span class="ml-3 text-xl font-bold text-default">
-              {{ exp.company }}
-            </span>
-          </div>
-        </template>
-        <template #description>
-          <UTimeline
-            size="3xl"
-            reverse
-            :items="setTimeLineItems(exp.positions)"
-            :model-value="0"
+      <div v-for="exp in experiences" :key="exp.company">
+        <div class="flex items-center gap-3">
+          <img
+            :src="exp.logo"
+            :alt="`${exp.company} logo`"
+            class="size-10 object-contain"
           >
-            <template #description="{ item }">
-              <ul v-if="item.descriptions?.length" class="list-disc space-y-1 ps-5 text-base text-default">
-                <li v-for="(description, index) in item.descriptions" :key="index">
-                  {{ description }}
-                </li>
-              </ul>
-              <div v-if="item.technologies?.length" class="mt-3 flex flex-wrap gap-1.5">
-                <UBadge
-                  v-for="(technology, index) in item.technologies"
-                  :key="index"
-                  :label="technology"
-                  color="neutral"
-                  variant="outline"
-                />
-              </div>
-            </template>
-          </UTimeline>
-        </template>
-      </UPageCard>
-    </div>
+          <span class="text-xl font-bold tracking-tight text-default">
+            {{ exp.company }}
+          </span>
+        </div>
+
+        <UTimeline
+          size="3xl"
+          reverse
+          :items="setTimeLineItems(exp.positions)"
+          :model-value="0"
+          class="mt-8 max-w-3xl"
+        >
+          <template #description="{ item }">
+            <ul v-if="item.descriptions?.length" class="list-disc space-y-1 ps-5 text-base leading-7 text-default">
+              <li v-for="(description, index) in item.descriptions" :key="index">
+                {{ description }}
+              </li>
+            </ul>
+            <div v-if="item.technologies?.length" class="mt-3 flex flex-wrap gap-1.5">
+              <UBadge
+                v-for="(technology, index) in item.technologies"
+                :key="index"
+                :label="technology"
+                color="neutral"
+                variant="subtle"
+                size="sm"
+              />
+            </div>
+          </template>
+        </UTimeline>
+      </div>
+    </UContainer>
   </section>
 </template>
 

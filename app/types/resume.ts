@@ -2,7 +2,7 @@
 // Date: 2025-11-13
 // Feature: 001-resume-website
 
-import type { ButtonProps, PageFeatureProps, TreeItem } from "@nuxt/ui"
+import type { ButtonProps, TreeItem } from "@nuxt/ui"
 
 // Profile
 export interface Profile {
@@ -11,7 +11,6 @@ export interface Profile {
   role: string
   headline: string
   description: string,
-  features: PageFeatureProps[],
   links: ButtonProps[],
   avatar: string
   contacts: {
@@ -78,6 +77,11 @@ export interface ProjectFollowUp {
   linkTo: string
 }
 
+export interface DeepDiveItem {
+  label?: string
+  text: string
+}
+
 // Project
 export interface Project {
   name: string
@@ -92,7 +96,7 @@ export interface Project {
   background?: string
   metrics?: ProjectMetric[]
   highlights?: featureItem[]
-  deepDive?: string[]
+  deepDive?: DeepDiveItem[]
   deepDiveMetrics?: string[]
   followUp?: ProjectFollowUp
 }

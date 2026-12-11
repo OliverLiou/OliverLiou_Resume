@@ -22,23 +22,6 @@ export const resumeDataEn: ResumeState = {
     role: 'Senior Software Engineer',
     headline: 'A software engineer who keeps learning',
     description: '9+ years of enterprise system development experience, focused on full-stack development, system integration and business process digitalization, and continuously exploring better technologies and ways of working.',
-    features: [
-      {
-        title: 'Coding Habits',
-        description: 'Write code that is still readable three months later.',
-        icon: 'lucide:folder-code'
-      },
-      {
-        title: "Ownership",
-        description: "Own the full cycle, from requirements to deployment.",
-        icon: "lucide:target"
-      },
-      {
-        title: 'Continuous Learning',
-        description: 'Keep learning new technologies.',
-        icon: 'lucide:swatch-book'
-      }
-    ],
     links: [
       {
         label: 'View Featured Projects',
@@ -46,7 +29,7 @@ export const resumeDataEn: ResumeState = {
         leadingIcon: 'lucide:arrow-down',
         color: 'primary',
         variant: 'solid',
-        size: 'xl'
+        size: 'md'
       },
       {
         label: 'Contact Me',
@@ -54,7 +37,7 @@ export const resumeDataEn: ResumeState = {
         leadingIcon: 'lucide:mail',
         color: 'neutral',
         variant: 'outline',
-        size: 'xl'
+        size: 'md'
       }
     ],
     stats: [
@@ -183,7 +166,7 @@ export const resumeDataEn: ResumeState = {
       featured: true,
       tagline: 'A cross-department collaboration platform for pre-development cost estimation of automotive component projects, built independently full-stack.',
       background:
-        'For pre-development cost estimation of new automotive component projects, this replaced a workflow where more than ten departments passed multiple Excel files back and forth, causing version chaos, omissions and opaque progress. It is a single collaboration platform covering project initiation, cross-department parallel quoting, progress write-back and standard cost sheet generation.',
+        'Replaced a workflow where ten-plus departments passed Excel files back and forth — version chaos, omissions, opaque progress — with one platform for initiation, parallel quoting, progress write-back and cost sheet generation.',
       metrics: [
         { value: '265', label: 'Project initiations' },
         { value: '4,712', label: 'Cross-department quoting tasks (84.9% completed)' },
@@ -193,26 +176,45 @@ export const resumeDataEn: ResumeState = {
       highlights: [
         {
           label: 'Cross-department permissions and parallel collaboration',
-          description: 'Independently designed and implemented 106 backend APIs, 42 frontend pages and 36 tables. RBAC (15 roles) combined with dual-domain AD authentication and JWT splits a single engineering BOM automatically across sales, procurement, tooling, testing, production control, costing and pre-engineering, covering 11 cost categories.'
+          description: 'Built 106 APIs and 42 pages solo; the BOM is split automatically across departments for parallel quoting.'
         },
         {
           label: 'Complex manufacturing logic and safeguards',
-          description: 'Built three-tab BOM Excel deep parsing and cross-checks (matching BOM, gauges and fixture/equipment lists, blocking format errors before initiation); multi-dimensional pricing logic (in-house parts by metal density, gross weight and yield, with up to 20 stamping process rates; outsourced parts by 5 process types with dynamic completion rules); and a transaction-controlled dual-mode BOM revision quoting inheritance mechanism that carries forward previously quoted data by part number when structures change or parts are replaced, greatly reducing rework from engineering changes.'
+          description: 'Deep BOM parsing with cross-checks, multi-dimensional pricing, and quote inheritance across revisions.'
         },
         {
           label: 'Cross-system integration',
-          description: 'Two-way sync with the PLM staging database automatically brings in initiation schedules and evaluation units; once all units finish quoting, the case closes automatically and its status is written back in real time.'
+          description: 'Two-way PLM sync; once every unit has quoted, the case closes and writes back automatically.'
         },
       ],
       deepDive: [
-        'Template-driven dynamic report export: reads the standard cost sheet template with NPOI, expands cell blocks dynamically by BOM line count, injects line totals and cross-sheet “Analysis Summary” formulas, and forces recalculation.',
+        {
+          label: 'Cross-department permissions and parallel collaboration',
+          text: 'Independently designed and implemented 106 backend APIs, 42 frontend pages and 36 tables. RBAC (15 roles) combined with dual-domain AD authentication and JWT splits a single engineering BOM automatically across sales, procurement, tooling, testing, production control, costing and pre-engineering, covering 11 cost categories.'
+        },
+        {
+          label: 'Complex manufacturing logic and safeguards',
+          text: 'Built three-tab BOM Excel deep parsing and cross-checks (matching BOM, gauges and fixture/equipment lists, blocking format errors before initiation); multi-dimensional pricing logic (in-house parts by metal density, gross weight and yield, with up to 20 stamping process rates; outsourced parts by 5 process types with dynamic completion rules); and a transaction-controlled dual-mode BOM revision quoting inheritance mechanism that carries forward previously quoted data by part number when structures change or parts are replaced, greatly reducing rework from engineering changes.'
+        },
+        {
+          label: 'Cross-system integration',
+          text: 'Two-way sync with the PLM staging database automatically brings in initiation schedules and evaluation units; once all units finish quoting, the case closes automatically and its status is written back in real time.'
+        },
+        {
+          label: 'Template-driven dynamic report export',
+          text: 'Reads the standard cost sheet template with NPOI, expands cell blocks dynamically by BOM line count, injects line totals and cross-sheet “Analysis Summary” formulas, and forces recalculation.'
+        },
+        {
+          label: 'What came next',
+          text: 'Long-term operation showed that while cross-department collaboration and the PLM loop were solved, carried-over (legacy) parts still relied heavily on manual Oracle EBS lookups (only 8.8% auto-imported), taking 1–2+ months for a complete legacy-part quote. A second-generation “Quick Quotation System” was therefore built with .NET 8 + Nuxt 3 (Vue 3) for upfront real-time pricing and estimation. The two systems run independently with no data interchange.'
+        },
       ],
       deepDiveMetrics: [
         '761 assembly part numbers',
         '41,449 BOM lines',
       ],
       followUp: {
-        text: 'Long-term operation showed that while cross-department collaboration and the PLM loop were solved, carried-over (legacy) parts still relied heavily on manual Oracle EBS lookups (only 8.8% auto-imported), taking 1–2+ months for a complete legacy-part quote. A second-generation “Quick Quotation System” was therefore built with .NET 8 + Nuxt 3 (Vue 3) for upfront real-time pricing and estimation. The two systems run independently with no data interchange.',
+        text: 'Legacy parts still needed manual EBS lookups (1–2+ months), so a second-generation system was built for real-time pricing.',
         linkText: 'View Quick Quotation System',
         linkTo: '#project-quick-quote',
       },
@@ -244,19 +246,37 @@ export const resumeDataEn: ResumeState = {
       detailed: true,
       tagline: 'Second-generation quotation system: real-time pricing for legacy parts, launched within 3 months.',
       background:
-        'Planned with the business unit and launched within 3 months (96 core hand-written files, 27 APIs, 26 tables). It targets the bottleneck where legacy parts required manual Oracle EBS lookups and a complete legacy-part quote could take 1–2+ months; with batch pricing and a standardized estimation flow, a legacy-part quote can now be completed within 1 week at the fastest.',
+        'Legacy-part quotes relied on manual Oracle EBS lookups and took 1–2+ months; batch pricing and standardized estimation cut that to as fast as one week.',
       highlights: [
         {
           label: 'Oracle EBS cross-module real-time pricing engine',
-          description: 'Fetches purchase contract prices, same-day exchange rates, tariff/fee flex fields, routing hours and frozen costs in real time; when a part has multiple supplier prices, it selects one automatically via Sourcing Rule default-supplier rules and integrates the external bargaining-card supplier master.'
+          description: 'Real-time contract prices, exchange rates, tariffs and frozen costs, with automatic supplier selection.'
         },
         {
           label: 'Import traceability and full-table audit design',
-          description: 'EBS import overwrite protection, snapshots of original fetched prices, and Reflection-based comparison of key pricing fields to auto-flag “manually edited after import”; 7 full-table audit logs for core business and master data (3,140 records).'
+          description: 'Import overwrite protection, price snapshots and 7 audit logs — every change traceable.'
         },
         {
           label: 'Dynamic forms and report automation',
-          description: 'Replacing the first generation’s split-table design, a “single wide table + 14 database-driven dynamic Vue form components” now carries 23 quote sources, and NPOI exports standard cost analysis sheets with cross-sheet dynamic formulas.'
+          description: 'One wide table plus 14 dynamic form components carrying 23 quote sources.'
+        },
+      ],
+      deepDive: [
+        {
+          label: 'Scale',
+          text: 'Planned with the business unit and launched within 3 months: 96 core hand-written files, 27 APIs, 26 tables.'
+        },
+        {
+          label: 'Oracle EBS cross-module real-time pricing engine',
+          text: 'Fetches purchase contract prices, same-day exchange rates, tariff/fee flex fields, routing hours and frozen costs in real time; when a part has multiple supplier prices, it selects one automatically via Sourcing Rule default-supplier rules and integrates the external bargaining-card supplier master.'
+        },
+        {
+          label: 'Import traceability and full-table audit design',
+          text: 'EBS import overwrite protection, snapshots of original fetched prices, and Reflection-based comparison of key pricing fields to auto-flag “manually edited after import”; 7 full-table audit logs for core business and master data (3,140 records).'
+        },
+        {
+          label: 'Dynamic forms and report automation',
+          text: 'Replacing the first generation’s split-table design, a “single wide table + 14 database-driven dynamic Vue form components” now carries 23 quote sources, and NPOI exports standard cost analysis sheets with cross-sheet dynamic formulas.'
         },
       ],
     },
@@ -286,7 +306,7 @@ export const resumeDataEn: ResumeState = {
       featured: true,
       tagline: 'Enterprise steel coil procurement management, covering hundred-million-scale purchasing, invoice allowances, bank negotiation and letter-of-credit limits.',
       background:
-        'Developed and long maintained the enterprise steel coil procurement management system, supporting hundred-million-scale purchasing, invoice allowances, bank negotiation and letter-of-credit limit control; system automation replaces manual checking and reconciliation and avoids manual entry risk on high-value purchase documents.',
+        'Automation replaces manual checking, reconciliation and data entry, removing risk from high-value purchase documents; maintained long-term since launch.',
       metrics: [
         { value: '2,000+', label: 'High-value B2B core documents' },
         { value: '46,000+', label: 'Automated sync runs (99%+ success)' },
@@ -296,19 +316,30 @@ export const resumeDataEn: ResumeState = {
       highlights: [
         {
           label: 'Background scheduling and supplier integration',
-          description: 'Built Hangfire background jobs calling the upstream steel supplier’s 5 Web Service APIs, auto-parsing 80+ fields and 70+ specification mapping rules, greatly reducing manual checking and reconciliation.'
+          description: 'Hangfire jobs call the supplier’s 5 APIs, auto-parsing 80+ fields and 70+ mapping rules.'
         },
         {
           label: 'Oracle EBS ERP integration',
-          description: 'Automatically updates contract prices (BPA) and issues purchase orders (PO Release) via Interface Tables and Stored Procedures.'
+          description: 'Contract prices and purchase orders update automatically in Oracle EBS.'
         },
         {
           label: 'Negotiation automation',
-          description: 'After launch, 99%+ of negotiation documents are auto-issued by the system, with 180+ batch issuances and 600+ purchase lines completed, all approved without error.'
+          description: '99%+ of negotiation documents auto-issued; 600+ purchase lines approved without error.'
         },
       ],
       deepDive: [
-        'Invoice and letter-of-credit sync success rate reached 100%.',
+        {
+          label: 'Background scheduling and supplier integration',
+          text: 'Built Hangfire background jobs calling the upstream steel supplier’s 5 Web Service APIs, auto-parsing 80+ fields and 70+ specification mapping rules, greatly reducing manual checking and reconciliation.'
+        },
+        {
+          label: 'Oracle EBS ERP integration',
+          text: 'Automatically updates contract prices (BPA) and issues purchase orders (PO Release) via Interface Tables and Stored Procedures.'
+        },
+        {
+          label: 'Negotiation automation',
+          text: 'After launch, 99%+ of negotiation documents are auto-issued by the system, with 180+ batch issuances and 600+ purchase lines completed, all approved without error. Invoice and letter-of-credit sync success rate reached 100%.'
+        },
       ],
       deepDiveMetrics: [
         '15,000+ monthly purchase forecast lines',

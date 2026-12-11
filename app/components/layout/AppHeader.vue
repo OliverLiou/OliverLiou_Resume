@@ -1,6 +1,6 @@
 <template>
-  <header class="sticky top-0 z-10 border-b border-default bg-elevated/80 backdrop-blur-sm">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+  <header class="sticky top-0 z-10 border-b border-default bg-default/80 backdrop-blur-sm">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
       <!-- Left: Logo + Title -->
       <a href="#about" class="flex shrink-0 items-center gap-3">
         <img :src="logo" alt="Oliver Liou logo" class="size-10 rounded-[10px] object-cover">
