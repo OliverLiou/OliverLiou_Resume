@@ -18,10 +18,10 @@ import type { ResumeState } from '~/types/resume'
 export const resumeDataEn: ResumeState = {
   profile: {
     name: 'Oliver Liou',
-    title: 'Senior Engineer',
-    role: 'Senior Software Engineer',
-    headline: 'A software engineer who keeps learning',
-    description: '9+ years of enterprise system development experience, focused on full-stack development, system integration and business process digitalization, and continuously exploring better technologies and ways of working.',
+    title: 'Senior Full-Stack Software Engineer',
+    role: 'Senior Full-Stack Engineer',
+    headline: 'Full-stack engineer focused on mission-critical enterprise systems and cross-system integration',
+    description: '9+ years developing and maintaining manufacturing enterprise systems with ASP.NET Core (C#), Vue / Nuxt, and SQL Server, specializing in Oracle EBS, PLM, and external supplier integrations. Experienced in turning complex Excel-driven operations into durable digital platforms while continuously modernizing system architecture and engineering workflows.',
     links: [
       {
         label: 'View Featured Projects',
@@ -41,9 +41,9 @@ export const resumeDataEn: ResumeState = {
       }
     ],
     stats: [
-      { value: '9+', label: 'Years of Experience' },
-      { value: '6+', label: 'Projects' },
-      { value: '3', label: 'Roles' },
+      { value: '9+', label: 'Years in Enterprise Systems' },
+      { value: '5', label: 'Core Production Systems' },
+      { value: '5+ yrs', label: 'Continuous Operation Across Flagship Systems' },
     ],
     avatar: profilePicture,
     contacts: {
@@ -65,11 +65,10 @@ export const resumeDataEn: ResumeState = {
             end: '2020',
           },
           descriptions: [
-            'Maintained legacy WinForm systems.',
-            'Took on new system development.',
-            'Learned the MVC web architecture outside working hours.',
+            'Maintained, enhanced, and troubleshot legacy internal WinForm applications while building deep domain knowledge across manufacturing production control, procurement, and cost estimation workflows.',
+            'Took on early-stage development of new internal systems and systematically trained in Web MVC and decoupled full-stack architectures, laying the foundation for enterprise-wide web modernization.',
           ],
-          technologies: ['WinForm', 'MySQL', 'Microsoft Office'],
+          technologies: ['C#', 'WinForm', 'MySQL', 'SQL Server', 'Microsoft Office'],
         },
         {
           icon: 'mdi:roman-numeral-2',
@@ -79,11 +78,11 @@ export const resumeDataEn: ResumeState = {
             end: '2024',
           },
           descriptions: [
-            'Migrated legacy WinForm systems to MVC web applications.',
-            'Modularized commonly used frontend and backend functions.',
-            'Built a logging mechanism to strengthen backend change tracking.',
+            'Based on provided SA specifications, independently owned 0-to-1 system design and full-stack implementation (excluding system analysis) of the Cross-Department Quotation System (49 users across 23 departments and 15 roles), unifying 11 cost categories with two-way PLM synchronization.',
+            'Delivered full-stack implementation and long-term maintenance from SA specifications for the Takt Production Scheduling System (556K+ schedule records, 37–40 active lines/month) and the Steel Coil Procurement & Inventory Projection System (3-stage Oracle EBS write-back workflow).',
+            'Migrated legacy WinForm applications to decoupled web architectures, modularized shared capabilities, and established backend audit logging to strengthen maintainability and traceability.',
           ],
-          technologies: ['.Net Core 5', 'MSSQL', 'Nuxt2'],
+          technologies: ['.NET 5 / 6', 'EF Core', 'Dapper', 'Hangfire', 'Nuxt 2', 'SQL Server', 'Oracle EBS', 'NPOI'],
         },
         {
           icon: 'mdi:roman-numeral-3',
@@ -93,11 +92,11 @@ export const resumeDataEn: ResumeState = {
             end: 'Present',
           },
           descriptions: [
-            'Introduced Microsoft Entra SSO.',
-            'Took AI courses (Will Bao-Ge’s AI courses, 6 courses).',
-            'Applied an AI-assisted workflow to development and maintenance, greatly shortening development and debugging time.',
+            'Led the migration of new enterprise systems to .NET 8 and Nuxt 3 (Vue 3 / Pinia), independently owning 0-to-1 system design and implementation (from SA specifications, excluding system analysis) of the Quickly Price Quotation Program and full-stack delivery of the Mold & Fixture Acceptance Platform.',
+            'Refactored the Steel Coil system to an automated 4-hour rolling inventory projection architecture, and implemented Microsoft Entra SSO to unify enterprise single sign-on and authentication.',
+            'Integrated AI-assisted development and Spec-Driven workflows into daily requirement breakdown, implementation, and debugging to improve delivery consistency and maintenance efficiency.',
           ],
-          technologies: ['.Net Core 8', 'MSSQL', 'Nuxt3', 'Azure DevOps'],
+          technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'TypeScript', 'SQL Server', 'Oracle EBS', 'Microsoft Entra SSO', 'Azure DevOps'],
         },
       ],
     },
@@ -157,252 +156,224 @@ export const resumeDataEn: ResumeState = {
   },
   projects: [
     {
-      name: 'Quotation System',
-      nameEn: 'Quotation System',
+      name: 'Cross-Department Quotation System',
+      nameEn: 'Cross-Department Quotation System',
       description:
-        'A single collaboration platform covering project initiation, cross-department parallel quoting, progress write-back and standard cost sheet generation for pre-development cost estimation of automotive component projects.',
-      technologies: ['.Net 5', 'Nuxt 2', 'SQL Server', 'Oracle', 'Active Directory', 'NPOI'],
+        'Cross-department cost quotation platform for new automotive component projects, uniting parallel workflows and two-way PLM sync.',
+      period: {
+        start: '2021-01',
+        end: 'Present',
+      },
+      technologies: ['.NET 5', 'EF Core', 'Dapper', 'Nuxt 2', 'SQL Server', 'Oracle (PLM / EBS)', 'Active Directory', 'NPOI'],
       features: [],
       featured: true,
-      tagline: 'A cross-department collaboration platform for pre-development cost estimation of automotive component projects, built independently full-stack.',
+      tagline: 'Cross-department cost quotation platform for new automotive component projects, uniting parallel workflows and two-way PLM sync.',
       background:
-        'Replaced a workflow where ten-plus departments passed Excel files back and forth — version chaos, omissions, opaque progress — with one platform for initiation, parallel quoting, progress write-back and cost sheet generation.',
+        'Replaced spreadsheet handoffs across a dozen-plus units to eliminate version conflicts and opaque progress. Independently owned 0-to-1 system design and full-stack implementation from SA specifications (excluding system analysis).',
       metrics: [
-        { value: '265', label: 'Project initiations' },
-        { value: '4,712', label: 'Cross-department quoting tasks (84.9% completed)' },
-        { value: '49', label: 'Users across 10+ departments and 15 roles' },
-        { value: '5+ yrs', label: 'In stable operation' },
+        { value: '~5 yrs', label: 'Stable production operation' },
+        { value: '49 / 23 Depts', label: '15 functional roles collaborating' },
+        { value: '265', label: 'Project initiations (761 assemblies)' },
+        { value: '4,712', label: 'Completed quoting tasks (84.9%)' },
       ],
       highlights: [
         {
-          label: 'Cross-department permissions and parallel collaboration',
-          description: 'Built 106 APIs and 42 pages solo; the BOM is split automatically across departments for parallel quoting.'
+          label: 'Cross-department RBAC & parallel routing',
+          description: 'Combines 15-role RBAC with dual-domain AD to automatically dispatch a single BOM across units for 11 cost categories.',
         },
         {
-          label: 'Complex manufacturing logic and safeguards',
-          description: 'Deep BOM parsing with cross-checks, multi-dimensional pricing, and quote inheritance across revisions.'
+          label: 'Manufacturing pricing & revision safeguards',
+          description: 'Implements 3-sheet BOM cross-validation, multi-stage stamping rates, and revision quote inheritance to prevent rework.',
         },
         {
-          label: 'Cross-system integration',
-          description: 'Two-way PLM sync; once every unit has quoted, the case closes and writes back automatically.'
+          label: 'Two-way PLM sync & dynamic cost sheets',
+          description: 'Auto-closes and writes back to PLM once quoting completes, exporting formula-driven standard cost sheets via NPOI.',
         },
       ],
       deepDive: [
         {
-          label: 'Cross-department permissions and parallel collaboration',
-          text: 'Independently designed and implemented 106 backend APIs, 42 frontend pages and 36 tables. RBAC (15 roles) combined with dual-domain AD authentication and JWT splits a single engineering BOM automatically across sales, procurement, tooling, testing, production control, costing and pre-engineering, covering 11 cost categories.'
+          label: 'BOM validation & manufacturing pricing',
+          text: 'Validates consistency across BOM, gauge, and fixture/equipment sheets via NPOI; supports metal density/yield and multi-step stamping rates, outsourced process rules, and OEM testing/packaging benchmarks.',
         },
         {
-          label: 'Complex manufacturing logic and safeguards',
-          text: 'Built three-tab BOM Excel deep parsing and cross-checks (matching BOM, gauges and fixture/equipment lists, blocking format errors before initiation); multi-dimensional pricing logic (in-house parts by metal density, gross weight and yield, with up to 20 stamping process rates; outsourced parts by 5 process types with dynamic completion rules); and a transaction-controlled dual-mode BOM revision quoting inheritance mechanism that carries forward previously quoted data by part number when structures change or parts are replaced, greatly reducing rework from engineering changes.'
+          label: 'Dual-mode BOM revision quote inheritance',
+          text: 'Supports transaction-controlled deep-copying when BOM structure is unchanged, or part-number matching on revised uploads to carry forward completed quotes and recalculate totals without cross-team rework.',
         },
         {
-          label: 'Cross-system integration',
-          text: 'Two-way sync with the PLM staging database automatically brings in initiation schedules and evaluation units; once all units finish quoting, the case closes automatically and its status is written back in real time.'
-        },
-        {
-          label: 'Template-driven dynamic report export',
-          text: 'Reads the standard cost sheet template with NPOI, expands cell blocks dynamically by BOM line count, injects line totals and cross-sheet “Analysis Summary” formulas, and forces recalculation.'
-        },
-        {
-          label: 'What came next',
-          text: 'Long-term operation showed that while cross-department collaboration and the PLM loop were solved, carried-over (legacy) parts still relied heavily on manual Oracle EBS lookups (only 8.8% auto-imported), taking 1–2+ months for a complete legacy-part quote. A second-generation “Quick Quotation System” was therefore built with .NET 8 + Nuxt 3 (Vue 3) for upfront real-time pricing and estimation. The two systems run independently with no data interchange.'
+          label: 'PLM & Oracle EBS integration',
+          text: 'Syncs PLM schedules with real-time completion write-back and calls EBS stored procedures via TransactionScope to import partial legacy and assembly costs—later inspiring a second-generation quick quotation platform.',
         },
       ],
       deepDiveMetrics: [
-        '761 assembly part numbers',
-        '41,449 BOM lines',
+        '41,449 BOM part lines',
+        '139 projects awarded contracts (52.5%)',
       ],
       followUp: {
-        text: 'Legacy parts still needed manual EBS lookups (1–2+ months), so a second-generation system was built for real-time pricing.',
-        linkText: 'View Quick Quotation System',
+        text: 'Legacy parts still required 1–2+ months of manual EBS lookups, prompting a second-generation system.',
+        linkText: 'View Quickly Price Quotation Program',
         linkTo: '#project-quick-quote',
       },
+    },
+    {
+      name: 'Takt Production Scheduling System',
+      nameEn: 'Takt Production Scheduling System',
+      description:
+        'Core monthly takt scheduling platform integrating multi-constraint planning, ERP actuals feedback, and shop-floor labeling.',
+      period: {
+        start: '2021-03',
+        end: 'Present',
+      },
+      technologies: ['.NET 5', 'EF Core', 'Dapper.Oracle', 'Hangfire', 'Nuxt 2', 'VXE-Table', 'SQL Server', 'Oracle EBS', 'BarTender COM'],
+      features: [],
+      featured: true,
+      tagline: 'Core monthly takt scheduling platform integrating multi-constraint planning, ERP actuals feedback, and shop-floor labeling.',
+      background:
+        'Solved error-prone manual spreadsheet scheduling across thousands of parts disconnected from shop-floor output. Delivered full-stack implementation and long-term maintenance from SA specifications.',
+      metrics: [
+        { value: '5+ yrs', label: 'Continuous monthly scheduling' },
+        { value: '42 / 6 Roles', label: 'Production control & shop floor' },
+        { value: '37–40 lines', label: 'Active lines publishing monthly' },
+        { value: '556K+', label: 'Cumulative plans & ERP actuals' },
+      ],
+      highlights: [
+        {
+          label: 'Multi-constraint takt scheduling engine',
+          description: 'Parameterizes production strategies, shift calendars, grouped sets, and container-surplus rollovers to calculate timelines and load.',
+        },
+        {
+          label: 'Near-real-time ERP actuals sync',
+          description: 'Hangfire syncs Oracle EBS completions, shipments, and stock every 30 minutes to recalculate forward inventory projections.',
+        },
+        {
+          label: 'Schedule state machine & label automation',
+          description: 'Enforces a 5-stage lifecycle with full change snapshots and streams shop-floor label PDFs via BarTender COM.',
+        },
+      ],
+      deepDive: [
+        {
+          label: 'Scheduling & workload calculation',
+          text: 'Parameterizes urgent, continuous, and fixed-frequency strategies alongside overtime and half-day calendars; rounds daily output by container size with surplus rollover, avoids rest breaks, and simulates headcount changes in real time.',
+        },
+        {
+          label: 'Line-level isolation & change auditing',
+          text: 'Enforces line-level data isolation for planners, handles post-publication rush-order recalculations and single-day overrides, and retains full snapshot logs and shortfall reason tracking.',
+        },
+        {
+          label: 'ERP feedback loop & BarTender integration',
+          text: 'Calls Oracle EBS stored procedures to sync calendars, part masters, and actuals; reads ERP label views and drives BarTender via Windows COM to stream ready-to-print shop-floor PDF labels.',
+        },
+      ],
+      deepDiveMetrics: [
+        '453K+ schedule audit snapshots',
+        '6,895 part masters / 275 physical lines',
+      ],
     },
     {
       name: 'Quickly Price Quotation Program',
       nameEn: 'Quickly Price Quotation Program',
       description:
-        'Automatically collects relevant costs from the ERP system based on the Bill of Materials (BOM), calculates costs according to formulas, and generates the company standard cost analysis report.',
+        'Second-generation BOM cost estimation platform built on .NET 8 + Nuxt 3 to eliminate manual legacy-part pricing bottlenecks.',
       period: {
-        start: '2024-12',
-        end: '2025-03',
+        start: '2024-09',
+        end: 'Present',
       },
-      technologies: ['.Net 8', 'Nuxt 3', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
-      features: [
-        {
-          label: 'BOM Upload',
-          description: 'Users can upload BOM lists (xlsx format), and the system automatically parses and reads material information.'
-        },
-        {
-          label: 'Cross-System Integration',
-          description: 'Automatically collects relevant cost data from the Oracle EBS system based on fields in the BOM.'
-        },
-        {
-          label: 'Cost Consolidation',
-          description: 'Applies standard factory reports to consolidate costs for each material, while also providing a summary of major item amounts.'
-        }
-      ],
+      technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'Pinia', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
+      features: [],
       detailed: true,
-      tagline: 'Second-generation quotation system: real-time pricing for legacy parts, launched within 3 months.',
+      tagline: 'Second-generation BOM cost estimation platform built on .NET 8 + Nuxt 3 to eliminate manual legacy-part pricing bottlenecks.',
       background:
-        'Legacy-part quotes relied on manual Oracle EBS lookups and took 1–2+ months; batch pricing and standardized estimation cut that to as fast as one week.',
+        'Targeted 1–2+ month manual Oracle EBS lookups for legacy parts. Owned 0-to-1 system design and full-stack implementation from SA specifications (excluding system analysis), cutting turnaround to as fast as 1 week; currently piloting on the seating line.',
       highlights: [
         {
-          label: 'Oracle EBS cross-module real-time pricing engine',
-          description: 'Real-time contract prices, exchange rates, tariffs and frozen costs, with automatic supplier selection.'
+          label: 'EBS cross-module batch pricing engine',
+          description: 'Fetches contract prices, FX rates, tariffs, and frozen costs in real time, selecting default suppliers via Sourcing Rules.',
         },
         {
-          label: 'Import traceability and full-table audit design',
-          description: 'Import overwrite protection, price snapshots and 7 audit logs — every change traceable.'
+          label: 'Dynamic forms & leaner architecture',
+          description: 'Unifies 23 quote sources through a single wide table and 14 DB-driven Vue components—~60% leaner than Gen 1.',
         },
         {
-          label: 'Dynamic forms and report automation',
-          description: 'One wide table plus 14 dynamic form components carrying 23 quote sources.'
+          label: 'Overwrite protection & edit traceability',
+          description: 'Saves original EBS snapshots without overwriting existing quotes, auto-flags manual edits via Reflection, and logs all changes.',
         },
       ],
       deepDive: [
         {
-          label: 'Scale',
-          text: 'Planned with the business unit and launched within 3 months: 96 core hand-written files, 27 APIs, 26 tables.'
+          label: 'Rapid delivery & architecture refactoring',
+          text: 'Launched core workflows on .NET 8 and Nuxt 3 within 3 months with ongoing quarterly iterations; replaced Gen-1 split tables with a unified wide table and dynamic forms, exporting formula-driven cost sheets via NPOI.',
         },
         {
-          label: 'Oracle EBS cross-module real-time pricing engine',
-          text: 'Fetches purchase contract prices, same-day exchange rates, tariff/fee flex fields, routing hours and frozen costs in real time; when a part has multiple supplier prices, it selects one automatically via Sourcing Rule default-supplier rules and integrates the external bargaining-card supplier master.'
-        },
-        {
-          label: 'Import traceability and full-table audit design',
-          text: 'EBS import overwrite protection, snapshots of original fetched prices, and Reflection-based comparison of key pricing fields to auto-flag “manually edited after import”; 7 full-table audit logs for core business and master data (3,140 records).'
-        },
-        {
-          label: 'Dynamic forms and report automation',
-          text: 'Replacing the first generation’s split-table design, a “single wide table + 14 database-driven dynamic Vue form components” now carries 23 quote sources, and NPOI exports standard cost analysis sheets with cross-sheet dynamic formulas.'
-        },
-      ],
-    },
-    {
-      name: 'Steel Coil Management System',
-      nameEn: 'Steel Coil Management System',
-      description: 'Integrated with China Steel Corporation (CSC) business processes to handle the complete steel trading workflow.',
-      period: {
-        start: '2022-08',
-        end: '2023-10',
-      },
-      technologies: ['.Net 6', 'Nuxt 2', 'Hangfire', 'Oracle EBS'],
-      features: [
-        {
-          label: 'Cross-System Data Integration',
-          description: 'Retrieves contracts, invoices, shipping documents, etc., from the CSC API to ensure preservation and real-time updates of relevant information.',
-        },
-        {
-          label: 'Automated Updates',
-          description: 'Automatically updates steel coil data via scheduled tasks, reducing manual work and improving data accuracy.',
-        },
-        {
-          label: 'Consolidated Reports',
-          description: 'The system can instantly grab relevant data for the current month based on part numbers and consolidate it into a progression chart for easy viewing by purchasing personnel.',
-        }
-      ],
-      featured: true,
-      tagline: 'Enterprise steel coil procurement management, covering hundred-million-scale purchasing, invoice allowances, bank negotiation and letter-of-credit limits.',
-      background:
-        'Automation replaces manual checking, reconciliation and data entry, removing risk from high-value purchase documents; maintained long-term since launch.',
-      metrics: [
-        { value: '2,000+', label: 'High-value B2B core documents' },
-        { value: '46,000+', label: 'Automated sync runs (99%+ success)' },
-        { value: '99%+', label: 'Negotiation documents auto-issued by the system' },
-        { value: '4+ yrs', label: 'In stable operation' },
-      ],
-      highlights: [
-        {
-          label: 'Background scheduling and supplier integration',
-          description: 'Hangfire jobs call the supplier’s 5 APIs, auto-parsing 80+ fields and 70+ mapping rules.'
-        },
-        {
-          label: 'Oracle EBS ERP integration',
-          description: 'Contract prices and purchase orders update automatically in Oracle EBS.'
-        },
-        {
-          label: 'Negotiation automation',
-          description: '99%+ of negotiation documents auto-issued; 600+ purchase lines approved without error.'
-        },
-      ],
-      deepDive: [
-        {
-          label: 'Background scheduling and supplier integration',
-          text: 'Built Hangfire background jobs calling the upstream steel supplier’s 5 Web Service APIs, auto-parsing 80+ fields and 70+ specification mapping rules, greatly reducing manual checking and reconciliation.'
-        },
-        {
-          label: 'Oracle EBS ERP integration',
-          text: 'Automatically updates contract prices (BPA) and issues purchase orders (PO Release) via Interface Tables and Stored Procedures.'
-        },
-        {
-          label: 'Negotiation automation',
-          text: 'After launch, 99%+ of negotiation documents are auto-issued by the system, with 180+ batch issuances and 600+ purchase lines completed, all approved without error. Invoice and letter-of-credit sync success rate reached 100%.'
+          label: 'Multi-database pricing & pilot validation',
+          text: 'Connects SQL Server, an external supplier bargaining master, and Oracle EBS (contracts, routings, frozen costs) with 7 full-table audit logs; validated across 10 seating assemblies and 1,128 BOM items in pilot.',
         },
       ],
       deepDiveMetrics: [
-        '15,000+ monthly purchase forecast lines',
-        '2,400+ part masters with multi-site processing plant tracking',
-        '99.75% automated',
+        '2+ yrs development & pilot iteration',
+        'Legacy quoting cut to as fast as 1 week',
+        '~60% leaner core codebase',
       ],
     },
     {
-      name: 'Tempo Production Auto Schedule System',
-      nameEn: 'Tempo Production Auto Schedule System',
+      name: 'Steel Coil Procurement & Inventory Projection System (CMS)',
+      nameEn: 'Steel Coil Procurement & Inventory Projection System (CMS)',
       description:
-        'Manages and controls production schedules by production line based on monthly forecasts, avoiding overstock or material shortages, improving manufacturing efficiency, and achieving production schedule control.',
+        'Bulk steel coil procurement and rolling projection platform connecting upstream supplier APIs with Oracle EBS purchase releases.',
       period: {
-        start: '2021-09',
-        end: '2022-07',
+        start: '2022-08',
+        end: 'Present',
       },
-      technologies: ['.Net 5', 'Nuxt 2'],
-      features: [
+      technologies: ['.NET 6', 'EF Core 6', 'Dapper.Oracle', 'Hangfire', 'Nuxt 2', 'SQL Server', 'Oracle EBS', 'NPOI'],
+      features: [],
+      detailed: true,
+      tagline: 'Bulk steel coil procurement and rolling projection platform connecting upstream supplier APIs with Oracle EBS purchase releases.',
+      background:
+        'Implemented and maintained long-term from SA specifications to automate upstream supplier downloads and ERP entry. Operated by a focused procurement team for ~5 years continuously, refactored in 2025 for 4-hour automated projections.',
+      highlights: [
         {
-          label: 'Calendar Management',
-          description: 'Different production lines can have individual calendars configured for flexible production planning.'
+          label: 'Config-driven upstream API parser & sync',
+          description: 'Externalizes plain-text field indices and spec mappings into the database; Hangfire syncs 4 active APIs at a 99.15% success rate.',
         },
         {
-          label: 'Multiple Scheduling Strategies',
-          description: 'Supports various scheduling strategies such as urgent, continuous, interval, and fixed frequency to meet different production needs.'
+          label: 'Three-stage Oracle EBS write-back workflow',
+          description: 'Safeguards transitions from interface staging and BPA price updates to PO Releases, approving 184 batches at 100%.',
         },
         {
-          label: 'Report Output',
-          description: 'Provides various reports such as monthly schedules and achievement rates for management and decision-making.'
+          label: '4-hour projections & dual-sheet Excel',
+          description: 'Syncs ERP receipts and usage to project inventory and MOQ orders, exporting both static values and live formulas.',
+        },
+      ],
+      deepDive: [
+        {
+          label: 'Config-driven plain-text integration',
+          text: 'Maps non-standard delimited upstream supplier payloads dynamically via database configuration and Reflection, covering contract orders, composite-key invoices (with ROC dates and credit notes), LCs, and bank negotiations.',
         },
         {
-          label: 'System Integration',
-          description: 'Performs real-time production monitoring with the Oracle EBS system to ensure data consistency and accuracy.'
-        }
+          label: 'ERP write-back & rolling projections',
+          text: 'Validates part numbers, unit prices, and blanket PO status before write-back (92.8% of negotiations linked); refactored in 2025 to recalculate rolling projections every 4 hours with linked-part aggregation.',
+        },
+      ],
+      deepDiveMetrics: [
+        '~5 yrs of uninterrupted projections',
+        '46K+ sync runs (99.15% success)',
+        '184 EBS batches 100% approved',
       ],
     },
     {
-      name: 'Frontend/Backend Development Template',
-      nameEn: 'Frontend/Backend Development Template',
+      name: 'Mold & Fixture Acceptance Platform',
+      nameEn: 'Mold & Fixture Acceptance Platform',
       description:
-        'Established internal frontend and backend development templates to shorten project development time and improve development efficiency.',
+        'Internal-external mold, fixture, and gauge acceptance platform implemented on .NET 8 and Nuxt 3 from SA specifications.',
       period: {
-        start: '2024-03',
-        end: 'Ongoing',
+        start: '2025-04',
+        end: 'Present',
       },
-      technologies: ['.Net 8', 'Nuxt 3'],
+      technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'Pinia', 'SQL Server', 'Active Directory', 'NPOI', 'jsPDF'],
+      tagline: 'Internal-external mold, fixture, and gauge acceptance platform implemented on .NET 8 and Nuxt 3 from SA specifications.',
       features: [
         {
-          label: 'Entity Log Recording',
-          description: 'Records all data changes, including additions, modifications, and deletions, based on the operator, facilitating tracking and backtracking.'
+          label: 'Internal-external workflow & in-memory photo ZIP streaming',
+          description: 'Combines internal AD and external supplier accounts with customer-driven dynamic forms, embedding mold photos via NPOI into in-memory ZIP streams; completed a 2-project pilot for one OEM (337 parts, 309 MB photo archives).',
         },
-        {
-          label: 'Internal AD Integration',
-          description: 'Achieves single sign-on (SSO) for passwords, eliminating the need to remember multiple sets of credentials.'
-        },
-        {
-          label: 'CRUD Shared Interface',
-          description: 'Unifies creation, reading, updating, and deletion operations for data tables, improving development efficiency and ensuring consistency.'
-        },
-        {
-          label: 'Unified Frontend Layout',
-          description: 'Establishes a unified frontend page layout, including tab navigation and other functions, to enhance user experience.'
-        }
       ],
     },
   ],

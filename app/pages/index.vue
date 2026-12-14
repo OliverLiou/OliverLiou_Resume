@@ -14,11 +14,11 @@ import { useResumeStore } from '~/stores/resume'
 
 // SEO Meta
 useHead({
-  title: '劉亦剛 - 資深工程師',
+  title: '劉亦剛 Oliver Liou - 資深全端軟體工程師',
   meta: [
     {
       name: 'description',
-      content: '累積 9+ 年企業系統開發經驗，主要專注於全端開發、系統整合與業務流程數位化。',
+      content: '9+ 年企業核心系統開發經驗，專注於 .NET Core、Vue / Nuxt 全端架構與 Oracle EBS / PLM 跨系統整合，交付多套長期穩定運行之製造業數位化平台。',
     },
   ],
 })

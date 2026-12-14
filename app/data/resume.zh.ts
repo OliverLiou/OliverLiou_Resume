@@ -15,10 +15,10 @@ import type { ResumeState } from '~/types/resume'
 export const resumeDataZh: ResumeState = {
   profile: {
     name: '劉亦剛',
-    title: '資深工程師',
-    role: 'Senior Software Engineer',
-    headline: '一位持續學習的軟體工程師',
-    description: '累積 9+ 年企業系統開發經驗，主要專注於全端開發、系統整合與業務流程數位化，並持續探索更合適的技術與開發方式。',
+    title: '資深全端軟體工程師',
+    role: 'Senior Full-Stack Engineer',
+    headline: '專注於企業核心系統與跨系統整合的全端工程師',
+    description: '累積 9+ 年製造業企業系統開發與維運經驗，深耕 ASP.NET Core（C#）、Vue / Nuxt 與 SQL Server，長期處理 Oracle EBS、PLM 與外部供應商介面整合。擅長將仰賴人工與 Excel 的複雜業務流程，轉化為可長期穩定運作的數位化系統，並持續推動系統架構升級與工程效率優化。',
     links: [
       {
         label: '看精選專案',
@@ -38,9 +38,9 @@ export const resumeDataZh: ResumeState = {
       }
     ],
     stats: [
-      { value: '9+', label: '年開發經驗' },
-      { value: '6+', label: '專案' },
-      { value: '3', label: '職級' },
+      { value: '9+', label: '年企業系統開發經驗' },
+      { value: '5 套', label: '正式上線營運核心系統' },
+      { value: '5 年+', label: '多套主力系統連續穩定運行' },
     ],
     avatar: profilePicture,
     contacts: {
@@ -62,11 +62,10 @@ export const resumeDataZh: ResumeState = {
             end: '2020',
           },
           descriptions: [
-            '維運舊有 WinForm 系統',
-            '承接新系統的開發',
-            '非上班時間主動學習 MVC 網頁架構',
+            '負責公司既有 WinForm 內部系統之日常維運、功能擴充與問題排查，深入理解製造業生管、採購與報價等現場作業流程。',
+            '承接新系統初期開發任務，並系統性進修 Web MVC 與前後端分離架構，為後續企業系統全面 Web 化奠定技術基礎。',
           ],
-          technologies: ['WinForm', 'MySQL', 'Microsoft Office'],
+          technologies: ['C#', 'WinForm', 'MySQL', 'SQL Server', 'Microsoft Office'],
         },
         {
           icon: 'mdi:roman-numeral-2',
@@ -76,11 +75,11 @@ export const resumeDataZh: ResumeState = {
             end: '2024',
           },
           descriptions: [
-            '將舊有 WinForm 系統轉換成 MVC 架構網頁系統',
-            '將前／後端常用的功能模組化',
-            '建立 Log 機制，加強後端異動紀錄追蹤',
+            '承接系統分析規格，從 0 到 1 獨立負責「報價系統」（49 人、跨 23 部門、15 角色）之系統設計與全端實作（不含系統分析），打通 PLM 雙向同步與 11 大類跨部門並行報價流程。',
+            '承接 SA 規格完成「節拍生產排程系統」（55.6 萬筆排程、每月 37–40 條產線）與「鋼捲原料採購與庫存推移管理系統」（Oracle EBS 三階段核發閉環）全端實作與長期維運。',
+            '推動既有 WinForm 桌面系統轉型為前後端分離 Web 架構，建立共用模組與後端異動稽核 Log 機制，強化系統可維護性與資料可追溯性。',
           ],
-          technologies: ['.Net Core 5', 'MSSQL', 'Nuxt2'],
+          technologies: ['.NET 5 / 6', 'EF Core', 'Dapper', 'Hangfire', 'Nuxt 2', 'SQL Server', 'Oracle EBS', 'NPOI'],
         },
         {
           icon: 'mdi:roman-numeral-3',
@@ -90,11 +89,11 @@ export const resumeDataZh: ResumeState = {
             end: '至今',
           },
           descriptions: [
-            '導入 Microsoft Entra SSO',
-            '主動學習 AI 領域相關技術課程（Will 保哥 AI 相關課程，6 門）',
-            '維運與開發過程加入 AI 工作法，大幅縮短開發與除錯所需時間',
+            '主導新一代企業系統技術棧升級，導入 .NET 8 + Nuxt 3（Vue 3 / Pinia），完成「快速報價系統」從 0 到 1 獨立系統設計與實作（承接 SA 規格，不含系統分析）及「模具驗收協作平台」全端交付。',
+            '完成鋼捲系統每 4 小時自動推移與即時 ERP 庫存重構，並導入 Microsoft Entra SSO，強化企業系統單一登入與身份驗證機制。',
+            '將 AI 輔助開發與規格驅動（Spec-Driven）工作流導入日常開發、需求拆解與除錯流程，持續提升交付品質與維護效率。',
           ],
-          technologies: ['.Net Core 8', 'MSSQL', 'Nuxt3', 'Azure DevOps'],
+          technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'TypeScript', 'SQL Server', 'Oracle EBS', 'Microsoft Entra SSO', 'Azure DevOps'],
         },
       ],
     },
@@ -155,251 +154,223 @@ export const resumeDataZh: ResumeState = {
   projects: [
     {
       name: '報價系統',
-      nameEn: 'Quotation System',
+      nameEn: 'Cross-Department Quotation System',
       description:
-        '針對車用零組件新專案開發前期的成本評估作業，打造涵蓋立項承接、跨部門並行報價、進度回寫與標準成本表產出的單一協作平台。',
-      technologies: ['.Net 5', 'Nuxt 2', 'SQL Server', 'Oracle', 'Active Directory', 'NPOI'],
+        '車用零組件新專案跨部門成本報價平台，串聯並行協作與 PLM 雙向同步。',
+      period: {
+        start: '2021-01',
+        end: '至今',
+      },
+      technologies: ['.NET 5', 'EF Core', 'Dapper', 'Nuxt 2', 'SQL Server', 'Oracle (PLM / EBS)', 'Active Directory', 'NPOI'],
       features: [],
       featured: true,
-      tagline: '車用零組件新專案前期成本評估的跨部門協作平台，獨立全端開發。',
+      tagline: '車用零組件新專案跨部門成本報價平台，串聯並行協作與 PLM 雙向同步。',
       background:
-        '取代過去十餘個單位以多份 Excel 來回傳遞的舊流程，解決版本混亂、漏項與進度黑箱；涵蓋立項承接、跨部門並行報價、進度回寫與標準成本表產出。',
+        '取代過去十餘個單位以 Excel 往返報價造成的版本混亂與進度黑箱。承接系統分析規格，從 0 到 1 獨立負責系統設計與全端實作（不含系統分析）。',
       metrics: [
-        { value: '265', label: '件專案立項' },
-        { value: '4,712', label: '筆跨部門報價任務（完成率 84.9%）' },
-        { value: '49', label: '位使用者，跨 10+ 部門、15 種角色' },
-        { value: '5 年+', label: '穩定運行' },
+        { value: '近 5 年', label: '正式環境穩定營運' },
+        { value: '49 人 / 23 部門', label: '15 種職能角色協作' },
+        { value: '265 件', label: '專案立項（761 組總成）' },
+        { value: '4,712 筆', label: '完成報價任務（84.9%）' },
       ],
       highlights: [
         {
-          label: '跨部門權限與並行協作流程',
-          description: '獨立完成 106 支 API、42 個頁面，工程 BOM 自動拆解分派至各職能單位並行報價。'
+          label: '跨部門權限與並行分派',
+          description: '以 15 種角色權限結合雙網域 AD，將單一工程 BOM 自動拆派至各單位並行報價 11 大類成本。',
         },
         {
-          label: '複雜製造業商業邏輯與防呆',
-          description: 'BOM 深度解析交叉檢核、多維度計價邏輯與改版報價繼承，攔截錯誤並減少重工。'
+          label: '製造業計價與改版防呆',
+          description: '實作三頁籤 BOM 交叉檢核、多道沖壓費率計算與 BOM 改版報價繼承，攔截錯誤並大幅減少重工。',
         },
         {
-          label: '跨異質企業系統整合',
-          description: '串接 PLM 雙向同步，報價齊全自動結案並即時回寫狀態。'
+          label: 'PLM 雙向同步與報表自動化',
+          description: '各單位報價齊全即自動結案並回寫 PLM，並以 NPOI 動態套版輸出含跨頁公式之標準成本表。',
         },
       ],
       deepDive: [
         {
-          label: '跨部門權限與並行協作流程',
-          text: '獨立設計並實作 106 支後端 API、42 個前端頁面與 36 張資料表，透過 RBAC（15 種角色）結合雙網域 AD 驗證與 JWT 認證機制，將單一工程 BOM 自動拆解分派至營業、採購、工機、試驗、生管、成本與前期工程等職能單位，涵蓋 11 大類成本報價。'
+          label: 'BOM 解析防呆與複雜計價',
+          text: '以 NPOI 同步檢核 BOM、量檢具與夾治具三份清單一致性；內建自製件比重步留率與多道沖壓費率、外包件分類完成判定，以及車廠試驗與包裝基準計算。',
         },
         {
-          label: '複雜製造業商業邏輯與防呆',
-          text: '實作三頁籤 BOM Excel 深度解析與交叉檢核（比對 BOM、量檢具、夾治具／設備清單一致性，並於立項前攔截格式錯誤）；建置多維度計價邏輯（自製件金屬比重／毛重／步留率與最多 20 道沖壓工程費率計算、外包件依 5 類製程動態判定完成條件）；設計交易控制下的雙模式 BOM 改版報價繼承機制，於總成結構異動或件號替換時自動依件號比對繼承舊版已報價資料，大幅降低工程變更造成的重工。'
+          label: '雙模式 BOM 改版報價繼承',
+          text: '於資料庫交易內支援「結構未變深拷貝」與「結構變更件號比對繼承」，工程變更時自動沿用舊版已報價項目並重算小計，避免跨單位重複填報。',
         },
         {
-          label: '跨異質企業系統整合',
-          text: '串接 PLM 中間資料庫雙向同步，自動帶入立項排程與評估單位，各單位報價齊全即自動結案並即時回寫完成狀態。'
-        },
-        {
-          label: '範本驅動動態報表匯出',
-          text: '以 NPOI 讀取標準成本表範本，依 BOM 筆數動態展開儲存格區塊、注入明細加總與跨工作表《分析總表》公式並強制重算。'
-        },
-        {
-          label: '後續架構延伸',
-          text: '基於本系統長期營運觀察，雖已解決跨部門協作與 PLM 閉環，但因舊件（延用件）仍高度仰賴人工至 Oracle EBS 查詢（系統自動匯入僅佔 8.8%），取得完整舊件報價仍需耗時 1～2 個月以上；因此後續另以 .NET 8 + Nuxt 3（Vue 3）建置二代「快速報價系統」，專攻前期即時取價與試算（兩系統獨立運作、資料不互通）。'
+          label: 'PLM 與 Oracle EBS 跨系統整合',
+          text: '同步 PLM 立項排程並即時回寫結案狀態，並透過 TransactionScope 呼叫 EBS 預存程序帶入部分延用件與組立歷史成本；因舊件仍多須人工查價，後續延伸建置二代快速報價系統。',
         },
       ],
       deepDiveMetrics: [
-        '761 組總成件號',
         '41,449 筆 BOM 零件明細',
+        '139 件立項獲合約（52.5%）',
       ],
       followUp: {
-        text: '舊件報價仍仰賴人工查詢 EBS、耗時 1～2 個月，因此另建二代「快速報價系統」專攻即時取價。',
+        text: '因舊件仍仰賴人工查 EBS（耗時 1～2 個月），後續獨立設計並實作二代快速報價系統。',
         linkText: '查看快速報價系統',
         linkTo: '#project-quick-quote',
       },
     },
     {
-      name: '快速報價系統',
-      nameEn: 'Quickly Price Quotation Program',
+      name: '節拍生產排程系統',
+      nameEn: 'Takt Production Scheduling System',
       description:
-        '根據Bom上的物料清單, 自動至ERP系統蒐集相關成本, 並根據公式計算成本, 最終生成公司的標準成本分析表。',
+        '製造現場月度日節拍排程核心系統，整合多約束演算法、ERP 實績與標籤自動化。',
       period: {
-        start: '2024-12',
-        end: '2025-03',
+        start: '2021-03',
+        end: '至今',
       },
-      technologies: ['.Net 8', 'Nuxt 3', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
-      features: [
-        {
-          label: '物料清單上傳',
-          description: '使用者可上傳Bom物料清單(xlsx格式)，系統自動解析並讀取物料資訊'
-        },
-        {
-          label: '跨系統整合',
-          description: '根據物料清單中的欄位，自動至Oracle EBS系統蒐集相關成本資料'
-        },
-        {
-          label: '成本彙整',
-          description: '套入廠內制式的報表，將每一個物料的成本進行彙整，同時提供大項目金額彙整'
-        }
-      ],
-      detailed: true,
-      tagline: '二代報價系統：舊件即時取價與標準化試算，3 個月內上線。',
-      background:
-        '鎖定舊件報價仰賴人工查詢 Oracle EBS、耗時 1～2 個月的瓶頸；導入批次取價與標準化試算後，最快可縮短至 1 週內完成。',
-      highlights: [
-        {
-          label: 'Oracle EBS 跨模組即時取價引擎',
-          description: '即時串接合約價、匯率、關稅與凍結成本，多供應商自動選價。'
-        },
-        {
-          label: '匯入溯源與全表稽核設計',
-          description: '匯入防覆蓋、抓價快照與 7 張稽核日誌，異動全程可追溯。'
-        },
-        {
-          label: '動態表單與報表自動化',
-          description: '單一寬表＋14 種動態表單元件，統一承載 23 種報價來源。'
-        },
-      ],
-      deepDive: [
-        {
-          label: '規模',
-          text: '與業務單位合力規劃，3 個月內完成上線：核心手寫碼 96 檔、27 支 API、26 張資料表。'
-        },
-        {
-          label: 'Oracle EBS 跨模組即時取價引擎',
-          text: '即時串接採購合約價、當日匯率、料件關稅／費率彈性欄位、途程工時與凍結成本；當單一料號存在多筆供應商價格時，自動透過 Sourcing Rule 預設供應商規則，篩選採用單價，並整合外部議價卡系統供應商主檔。'
-        },
-        {
-          label: '匯入溯源與全表稽核設計',
-          text: '實作 EBS 匯入防覆蓋、原始抓價快照留存，以及透過 Reflection 比對關鍵計價欄位自動標記「匯入後人工修正」；為核心業務與主檔配置 7 張全表異動稽核日誌（累計 3,140 筆紀錄）。'
-        },
-        {
-          label: '動態表單與報表自動化',
-          text: '相較一代分表架構，改以「單一寬表＋資料庫驅動 14 種動態 Vue 表單元件」統一承載 23 種報價來源，並以 NPOI 套版匯出含跨工作表動態公式之標準成本分析表。'
-        },
-      ],
-    },
-    {
-      name: '鋼捲管理系統',
-      nameEn: 'Steel Coil Management System',
-      description: '與中國鋼鐵公司進行業務整合，處理完整的鋼材貿易流程',
-      period: {
-        start: '2022-08',
-        end: '2023-10',
-      },
-      technologies: ['.Net 6', 'Nuxt 2', 'Hangfire', 'Oracle EBS'],
-      features: [
-        {
-          label: '跨系統整合資料',
-          description: '與中鋼API索取合約、發票、押匯...等資料，確保相關資訊的保存與即時更新',
-        },
-        {
-          label: '自動化更新',
-          description: '透過定時任務，自動更新鋼捲資料，減少人工作業並提升資料準確性',
-        },
-        {
-          label: '彙整報表',
-          description: '根據件號系統可即時抓取當月份相關資料, 並統整在推移表上, 便於採購人員查看資料',
-        }
-      ],
+      technologies: ['.NET 5', 'EF Core', 'Dapper.Oracle', 'Hangfire', 'Nuxt 2', 'VXE-Table', 'SQL Server', 'Oracle EBS', 'BarTender COM'],
+      features: [],
       featured: true,
-      tagline: '企業內部大宗原物料（鋼捲）採購管理系統，支援億元級採購、發票折讓、銀行押匯與信用狀額度控管。',
+      tagline: '製造現場月度日節拍排程核心系統，整合多約束演算法、ERP 實績與標籤自動化。',
       background:
-        '以系統自動化取代人工查核、對帳與鍵單，降低高單價採購單據的作業風險；開發後長期維運至今。',
+        '解決人工 Excel 拆解數千料號日節拍計畫耗時且與現場完工脫節的痛點。依系統分析規格負責全端實作與長期維運，涵蓋排程、負荷試算與未達標檢討。',
       metrics: [
-        { value: '2,000+', label: '筆高單價 B2B 核心交易單據' },
-        { value: '4.6 萬+', label: '次自動化同步作業（成功率 99%+）' },
-        { value: '99%+', label: '押匯單據由系統自動拋轉開立' },
-        { value: '4 年+', label: '穩定運行' },
+        { value: '5 年+', label: '連續月度排程運作' },
+        { value: '42 人 / 6 角色', label: '生管與製造現場協作' },
+        { value: '37–40 條', label: '每月穩定推移產線' },
+        { value: '55.6 萬+', label: '累積排程與 ERP 實績' },
       ],
       highlights: [
         {
-          label: '背景排程與供應商整合',
-          description: 'Hangfire 串接供應商 5 支 API，自動解析 80+ 欄位與規格對應規則。'
+          label: '多約束日節拍排程引擎',
+          description: '整合多類生產策略、班別行事曆、成臺群組與收容數溢量滾動扣抵，自動推算時間軸與負荷率。',
         },
         {
-          label: 'Oracle EBS ERP 介接',
-          description: '合約單價更新與採購單核發自動化，與 ERP 帳務同步。'
+          label: '準即時 ERP 實績回寫',
+          description: '透過 Hangfire 每 30 分鐘同步 Oracle EBS 完工、出貨與庫存實績，自動重算後續推移水位。',
         },
         {
-          label: '押匯自動化',
-          description: '99%+ 押匯單據自動拋轉開立，600+ 筆採購明細全數核准。'
+          label: '排程狀態機與標籤自動化',
+          description: '以 5 階段狀態機控管排程生命週期並留存變更快照，整合 BarTender COM 自動產出現場作業標籤 PDF。',
         },
       ],
       deepDive: [
         {
-          label: '背景排程與供應商整合',
-          text: '建置 Hangfire 背景排程串接上游鋼鐵供應商 5 支 Web Service API，自動解析 80+ 欄位與 70+ 組規格對應規則，大幅減少人工查核與對帳成本。'
+          label: '高複雜度排程與負荷計算',
+          text: '將特急、連續、定頻等多種生產策略與加班／半天班行事曆參數化；每日產量依收容數進位並將超產溢量滾動扣抵後續需求，同時避開休息時段計算負荷並支援人力增減即時模擬。',
         },
         {
-          label: 'Oracle EBS ERP 介接',
-          text: '透過 Interface Table 與 Stored Procedure 自動化更新合約單價（BPA）並核發採購單（PO Release）。'
+          label: '產線級權限隔離與變更稽核',
+          text: '針對生管人員實作產線級資料隔離，正式排程發布後支援插單區間重算與單日調整，並針對預示量、行事曆與排程異動留存完整快照日誌與未達標原因追蹤。',
         },
         {
-          label: '押匯自動化',
-          text: '上線後 99%+ 押匯單據皆由系統自動拋轉開立，累計完成 180+ 次批次核發／600+ 筆採購明細，全數核准無誤。發票與信用狀同步成功率達 100%。'
+          label: 'ERP 閉環與現場 BarTender 整合',
+          text: '定時呼叫 Oracle EBS 預存程序同步全廠行事曆、料號與完工出貨實績；現場端則讀取 ERP 標籤視圖，透過 Windows COM 驅動 BarTender 套版串流輸出 PDF 供產線列印。',
         },
       ],
       deepDiveMetrics: [
-        '1.5 萬筆+ 月度採購預測明細',
-        '2400+ 料號主檔與多據點加工廠追蹤',
-        '99.75% 自動化',
+        '45.3 萬+ 筆排程稽核快照',
+        '6,895 筆料號 / 275 條產線主檔',
       ],
     },
     {
-      name: '節拍生產排程系統',
-      nameEn: 'Tempo Production Auto Schedule System',
+      name: '快速報價系統',
+      nameEn: 'Quickly Price Quotation Program',
       description:
-        '以生產線別為單位, 根據每月的預示量, 進行生產排程的管理與控制, 避免庫存過多或缺料, 提升製造效率並實現生產排程控制',
+        '二代 BOM 成本試算平台，以 .NET 8 + Nuxt 3 突破舊件人工查價瓶頸。',
       period: {
-        start: '2021-09',
-        end: '2022-07',
+        start: '2024-09',
+        end: '至今',
       },
-      technologies: ['.Net 5', 'Nuxt 2'],
-      features: [
+      technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'Pinia', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
+      features: [],
+      detailed: true,
+      tagline: '二代 BOM 成本試算平台，以 .NET 8 + Nuxt 3 突破舊件人工查價瓶頸。',
+      background:
+        '鎖定舊件人工查 Oracle EBS 耗時 1～2 個月的痛點，承接系統分析規格從 0 到 1 獨立設計與實作（不含系統分析），最快 1 週內完成報價；目前於核心座椅線試點中。',
+      highlights: [
         {
-          label: '行事曆管理',
-          description: '不同的生產線別，可設置個別的行事曆，靈活調整生產計劃'
+          label: 'EBS 跨模組批次取價引擎',
+          description: '即時串接合約價、匯率、關稅與凍結成本，多供應商情境自動依 Sourcing Rule 篩選預設單價。',
         },
         {
-          label: '多種排程策略',
-          description: '支援特急、連續、區間、定頻等多種排程策略，滿足不同生產需求'
+          label: '動態表單與精簡架構',
+          description: '以單一寬表搭配資料庫驅動 14 種動態表單元件承載 23 種報價來源，核心碼較一代精簡約 60%。',
         },
         {
-          label: '報表輸出',
-          description: '提供月排程、達成率等各式報表，方便管理與決策'
+          label: '防覆蓋快照與人工修正溯源',
+          description: '留存 EBS 原始抓價快照並防止覆蓋既有報價，透過 Reflection 自動標記匯入後人工微調並全程記帳。',
+        },
+      ],
+      deepDive: [
+        {
+          label: '敏捷交付與架構演進',
+          text: '3 個月內完成 .NET 8 + Nuxt 3 核心上線並持續季度迭代；以單一寬表與動態元件取代一代分表設計，大幅降低維護成本，並以 NPOI 套版輸出含跨頁動態公式之標準成本分析表。',
         },
         {
-          label: '系統整合',
-          description: '與Oracle EBS系統進行即時生產監控，確保數據一致性與準確性'
-        }
+          label: '跨庫取價與試點驗證',
+          text: '整合主資料庫、外部議價卡供應商主檔與 Oracle EBS（採購合約、途程工時與凍結成本），搭配 7 張全表異動稽核日誌；座椅線試點已驗證 10 組總成、1,128 筆 BOM 與多幣別批次取價流程。',
+        },
+      ],
+      deepDiveMetrics: [
+        '2 年+ 開發與試點迭代',
+        '舊件報價最快 1 週內完成',
+        '核心架構程式碼精簡 ~60%',
       ],
     },
     {
-      name: '前端/後端開發模板',
-      nameEn: 'Frontend/Backend Development Template',
+      name: '鋼捲原料採購與庫存推移管理系統',
+      nameEn: 'Steel Coil Procurement & Inventory Projection System (CMS)',
       description:
-        '建立公司內部前端與後端開發模板, 縮短專案開發時間及提升開發效率',
+        '大宗鋼捲採購與庫存推移系統，打通上游鋼廠 API 與 Oracle EBS 核發閉環。',
       period: {
-        start: '2024-03',
-        end: '持續更新中',
+        start: '2022-08',
+        end: '至今',
       },
-      technologies: ['.Net 8', 'Nuxt 3'],
+      technologies: ['.NET 6', 'EF Core 6', 'Dapper.Oracle', 'Hangfire', 'Nuxt 2', 'SQL Server', 'Oracle EBS', 'NPOI'],
+      features: [],
+      detailed: true,
+      tagline: '大宗鋼捲採購與庫存推移系統，打通上游鋼廠 API 與 Oracle EBS 核發閉環。',
+      background:
+        '依系統分析規格負責全端實作與長期維運，以自動化排程取代人工下載對帳與 ERP 登打。由專責採購窗口集中操作，連續穩定運作近 5 年，2025 年重構為每 4 小時自動推移。',
+      highlights: [
+        {
+          label: '配置化上游 API 解析與排程',
+          description: '將上游鋼廠純文字介面欄位與規格對應規則外置於資料庫，透過 Hangfire 自動同步 4 支 API（成功率 99.15%）。',
+        },
+        {
+          label: 'Oracle EBS 三階段核發狀態機',
+          description: '建立「介面表寫入 → 協議調價 → 建立採購核發單」防呆閉環，累計 184 批核發 100% 核准無卡關。',
+        },
+        {
+          label: '每 4 小時推移計算與雙頁籤報表',
+          description: '定時同步 ERP 實際入領料滾算多月庫存與安全庫存建議採購量，匯出純數值與動態公式雙頁籤 Excel。',
+        },
+      ],
+      deepDive: [
+        {
+          label: '非標準介面配置化解析',
+          text: '針對上游鋼廠特殊分隔純文字格式，以資料庫配置搭配反射動態映射降低格式異動成本；整合合約訂單、複合主鍵發票（含民國年與折讓自動補齊）、信用狀與押匯全流程。',
+        },
+        {
+          label: 'ERP 雙向回寫與滾動推移',
+          text: '送出核發前完整檢核料號、單價與協議狀態，92.8% 押匯明細完成 ERP 批次綁定；2025 年重構為每 4 小時同步 ERP 實績重算推移庫存，支援綁定件號用量加總與整批重算。',
+        },
+      ],
+      deepDiveMetrics: [
+        '近 5 年連續推移無斷層',
+        '4.6 萬+ 次同步（99.15% 成功）',
+        '184 批 EBS 核發 100% 核准',
+      ],
+    },
+    {
+      name: '模具驗收協作平台',
+      nameEn: 'Mold & Fixture Acceptance Platform',
+      description:
+        '依系統分析規格以 .NET 8 + Nuxt 3 實作之模夾治檢具內外部驗收平台。',
+      period: {
+        start: '2025-04',
+        end: '至今',
+      },
+      technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'Pinia', 'SQL Server', 'Active Directory', 'NPOI', 'jsPDF'],
+      tagline: '依系統分析規格以 .NET 8 + Nuxt 3 實作之模夾治檢具內外部驗收平台。',
       features: [
         {
-          label: 'Entity Log日誌記錄',
-          description: '根據操作人員，紀錄所有資料異動，包含新增、修改、刪除等操作，方便追蹤與回溯'
+          label: '廠內外協作與純記憶體嵌圖匯出',
+          description: '整合廠內 AD 與外部供應商雙軌帳號及客戶動態表單，後端以 NPOI 精準嵌圖並於純記憶體打包 ZIP 串流下載；已完成主力車廠單客戶 2 專案試點（337 件零件、309 MB 照片包）。',
         },
-        {
-          label: '與內部AD整合',
-          description: '實現密碼單一入口登入，不需要記憶多組帳號密碼'
-        },
-        {
-          label: 'CRUD共用介面',
-          description: '統一資料表的新增、讀取、更新、刪除操作，提升開發效率並確保一致性'
-        },
-        {
-          label: '前端統一Layout',
-          description: '建立統一的前端頁面佈局，包含頁籤導航等功能，提升使用者體驗'
-        }
       ],
     },
   ],

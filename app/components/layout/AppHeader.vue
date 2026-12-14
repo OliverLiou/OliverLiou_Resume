@@ -6,7 +6,7 @@
         <img :src="logo" alt="Oliver Liou logo" class="size-10 rounded-[10px] object-cover">
         <span class="leading-tight">
           <span class="block text-base font-bold text-default">Oliver Liou</span>
-          <span class="block text-xs text-muted">Senior Software Engineer</span>
+          <span class="block text-xs text-muted">Senior Full-Stack Engineer</span>
         </span>
       </a>
 

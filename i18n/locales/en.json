@@ -5,7 +5,7 @@
     "noData": "No data available"
   },
   "contact": {
-    "subtitle": "Feel free to reach out through any of the following channels",
+    "subtitle": "If you are looking for a senior full-stack engineer experienced in mission-critical enterprise systems and cross-system integration, feel free to get in touch.",
     "title": "Contact"
   },
   "experience": {
@@ -61,23 +61,23 @@
   "sectionHeader": {
     "contact": {
       "eyebrow": "Contact",
-      "intro": "Feel free to reach out through any of the following channels."
+      "intro": "If you are looking for a senior full-stack engineer experienced in mission-critical enterprise systems and cross-system integration, feel free to get in touch."
     },
     "experience": {
       "eyebrow": "Experience",
-      "intro": "Nine years at one company, from maintaining legacy systems to leading new ones."
+      "intro": "Nine years at one manufacturing enterprise—growing from maintaining legacy desktop tools to building core systems and driving architectural modernization."
     },
     "featured": {
-      "eyebrow": "Featured",
-      "intro": "Two long-running enterprise systems used across departments."
+      "eyebrow": "Featured Projects",
+      "intro": "Two long-running enterprise core systems serving cross-department operations and manufacturing floors."
     },
     "personalCreation": {
-      "eyebrow": "Personal",
-      "intro": "Personal work created with AI"
+      "eyebrow": "Personal Work",
+      "intro": "Creative experiments and side projects built with AI tools outside of work."
     },
     "projects": {
-      "eyebrow": "Projects",
-      "intro": "Other systems and tools I have built."
+      "eyebrow": "All Projects",
+      "intro": "Second-generation architecture refactoring, raw material procurement automation, and internal-external collaboration platforms."
     }
   },
   "settings": {

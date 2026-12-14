@@ -5,7 +5,7 @@
     "noData": "暫無資料"
   },
   "contact": {
-    "subtitle": "歡迎透過以下方式與我聯繫",
+    "subtitle": "如果您正在尋找熟悉企業核心系統開發、跨系統整合與全端交付的資深工程師，歡迎隨時透過以下管道聯繫交流。",
     "title": "聯絡方式"
   },
   "experience": {
@@ -61,23 +61,23 @@
   "sectionHeader": {
     "contact": {
       "eyebrow": "Contact",
-      "intro": "歡迎透過以下方式與我聯繫"
+      "intro": "如果您正在尋找熟悉企業核心系統開發、跨系統整合與全端交付的資深工程師，歡迎隨時透過以下管道聯繫交流。"
     },
     "experience": {
       "eyebrow": "Experience",
-      "intro": "九年在同一家公司，從維護舊系統到主導新系統開發。"
+      "intro": "九年在同一家製造業企業，從維護既有桌面系統起步，一路成長為負責核心系統建置與架構演進的資深全端工程師。"
     },
     "featured": {
       "eyebrow": "Featured Projects",
-      "intro": "兩個長期運行、跨部門使用的企業系統。"
+      "intro": "兩套長期穩定運行、深度服務跨部門與製造現場的核心企業系統。"
     },
     "personalCreation": {
       "eyebrow": "Personal Work",
-      "intro": "用 AI 協作完成的個人創作"
+      "intro": "工作之餘結合 AI 工具進行的創作實驗與 Side Project 紀錄。"
     },
     "projects": {
       "eyebrow": "All Projects",
-      "intro": "其他參與過的系統與工具。"
+      "intro": "二代架構重構、大宗原料採購自動化與內外部協作平台。"
     }
   },
   "settings": {
