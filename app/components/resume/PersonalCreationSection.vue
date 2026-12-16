@@ -1,41 +1,43 @@
 <template>
-  <section v-if="personalWorks.length" id="personal-creation" class="bg-default">
-    <UContainer class="max-w-5xl py-16 sm:py-20">
-      <SectionHeader
-        :eyebrow="t('sectionHeader.personalCreation.eyebrow')"
-        :title="t('section.personalCreation')"
-        :intro="t('sectionHeader.personalCreation.intro')"
-      />
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <article
-          v-for="work in personalWorks"
-          :key="work.title"
-          class="overflow-hidden rounded-xl border border-default bg-muted"
-        >
-          <video
-            v-if="work.videoUrl"
-            :src="work.videoUrl"
-            controls
-            preload="metadata"
-            class="aspect-video w-full bg-black"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold tracking-tight text-default">
-              {{ work.title }}
-            </h3>
-            <p class="mt-2 text-base leading-7 text-muted">
-              {{ work.description }}
-            </p>
-          </div>
-        </article>
-      </div>
-    </UContainer>
-  </section>
+  <SectionShell
+    v-if="personalWorks.length"
+    id="personal-creation"
+    :index="index"
+    rule="hair"
+    :title="t('section.personalCreation')"
+    :eyebrow="t('sectionHeader.personalCreation.eyebrow')"
+    :intro="t('sectionHeader.personalCreation.intro')"
+  >
+    <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      <article v-for="(work, i) in personalWorks" :key="work.title">
+        <video
+          v-if="work.videoUrl"
+          :src="work.videoUrl"
+          controls
+          preload="none"
+          class="aspect-video w-full rounded-sm border border-default bg-black"
+        />
+        <div class="mt-4 flex items-baseline gap-3">
+          <span aria-hidden="true" class="ledger-label tabular-nums text-muted">PW-{{ padIndex(i + 1) }}</span>
+          <span v-if="work.badge" class="ledger-label text-primary">{{ work.badge }}</span>
+        </div>
+        <h3 class="mt-2 text-lg font-semibold tracking-tight text-highlighted">
+          {{ work.title }}
+        </h3>
+        <p class="body-copy mt-2 text-default">
+          {{ work.description }}
+        </p>
+      </article>
+    </div>
+  </SectionShell>
 </template>
 
 <script setup lang="ts">
 import { useResumeStore } from '~/stores/resume'
+
+defineProps<{
+  index?: string
+}>()
 
 const { t } = useI18n()
 const resumeStore = useResumeStore()

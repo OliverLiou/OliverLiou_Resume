@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-15",
+    "rangeStart": "2025-10",
+    "rangeEnd": "2026-12",
+    "tokenTrackingStart": "2026-07",
+    "isLatestMonthPartial": true,
+    "scope": "primary-tools",
+    "tools": [
+      "copilot",
+      "antigravity",
+      "claudeCode"
+    ]
+  },
+  "summary": {
+    "monthsCount": 15,
+    "activeDays": 178,
+    "sessions": 949,
+    "prompts": 3913,
+    "measurableTokens": 1102400990,
+    "cacheReadTokens": 932498575,
+    "cacheReadShare": 0.852992987190452
+  },
+  "monthly": [
+    {
+      "month": "2025-10",
+      "activeDays": 6,
+      "sessions": 15,
+      "prompts": 39,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 6,
+          "sessions": 15,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2025-11",
+      "activeDays": 14,
+      "sessions": 47,
+      "prompts": 189,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 14,
+          "sessions": 47,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2025-12",
+      "activeDays": 16,
+      "sessions": 64,
+      "prompts": 212,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 16,
+          "sessions": 64,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-01",
+      "activeDays": 17,
+      "sessions": 85,
+      "prompts": 197,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 17,
+          "sessions": 85,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-02",
+      "activeDays": 10,
+      "sessions": 33,
+      "prompts": 63,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 10,
+          "sessions": 31,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 1,
+          "sessions": 2,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-03",
+      "activeDays": 12,
+      "sessions": 22,
+      "prompts": 34,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 12,
+          "sessions": 22,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-04",
+      "activeDays": 10,
+      "sessions": 16,
+      "prompts": 31,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 10,
+          "sessions": 16,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-05",
+      "activeDays": 5,
+      "sessions": 5,
+      "prompts": 6,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 5,
+          "sessions": 5,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-06",
+      "activeDays": 5,
+      "sessions": 7,
+      "prompts": 8,
+      "tokenMeasurable": false,
+      "totalTokens": null,
+      "byTool": {
+        "copilot": {
+          "activeDays": 5,
+          "sessions": 7,
+          "tokens": null
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": null
+        }
+      }
+    },
+    {
+      "month": "2026-07",
+      "activeDays": 14,
+      "sessions": 124,
+      "prompts": 379,
+      "tokenMeasurable": true,
+      "totalTokens": 108494079,
+      "byTool": {
+        "copilot": {
+          "activeDays": 14,
+          "sessions": 104,
+          "tokens": 107238819
+        },
+        "antigravity": {
+          "activeDays": 8,
+          "sessions": 20,
+          "tokens": 1255260
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": 0
+        }
+      }
+    },
+    {
+      "month": "2026-08",
+      "activeDays": 15,
+      "sessions": 95,
+      "prompts": 382,
+      "tokenMeasurable": true,
+      "totalTokens": 138388496,
+      "byTool": {
+        "copilot": {
+          "activeDays": 14,
+          "sessions": 93,
+          "tokens": 138298931
+        },
+        "antigravity": {
+          "activeDays": 1,
+          "sessions": 2,
+          "tokens": 89565
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": 0
+        }
+      }
+    },
+    {
+      "month": "2026-09",
+      "activeDays": 16,
+      "sessions": 193,
+      "prompts": 1012,
+      "tokenMeasurable": true,
+      "totalTokens": 188872106,
+      "byTool": {
+        "copilot": {
+          "activeDays": 16,
+          "sessions": 193,
+          "tokens": 188872106
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": 0
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": 0
+        }
+      }
+    },
+    {
+      "month": "2026-10",
+      "activeDays": 16,
+      "sessions": 124,
+      "prompts": 640,
+      "tokenMeasurable": true,
+      "totalTokens": 194931253,
+      "byTool": {
+        "copilot": {
+          "activeDays": 16,
+          "sessions": 122,
+          "tokens": 194859593
+        },
+        "antigravity": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": 0
+        },
+        "claudeCode": {
+          "activeDays": 1,
+          "sessions": 2,
+          "tokens": 71660
+        }
+      }
+    },
+    {
+      "month": "2026-11",
+      "activeDays": 11,
+      "sessions": 53,
+      "prompts": 275,
+      "tokenMeasurable": true,
+      "totalTokens": 111699266,
+      "byTool": {
+        "copilot": {
+          "activeDays": 9,
+          "sessions": 28,
+          "tokens": 90698024
+        },
+        "antigravity": {
+          "activeDays": 4,
+          "sessions": 25,
+          "tokens": 21001242
+        },
+        "claudeCode": {
+          "activeDays": 0,
+          "sessions": 0,
+          "tokens": 0
+        }
+      }
+    },
+    {
+      "month": "2026-12",
+      "activeDays": 11,
+      "sessions": 69,
+      "prompts": 446,
+      "tokenMeasurable": true,
+      "totalTokens": 359952365,
+      "byTool": {
+        "copilot": {
+          "activeDays": 1,
+          "sessions": 2,
+          "tokens": 2243930
+        },
+        "antigravity": {
+          "activeDays": 11,
+          "sessions": 64,
+          "tokens": 345834859
+        },
+        "claudeCode": {
+          "activeDays": 2,
+          "sessions": 3,
+          "tokens": 11873576
+        }
+      }
+    }
+  ]
+}

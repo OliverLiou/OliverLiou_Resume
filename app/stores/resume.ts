@@ -33,7 +33,12 @@ export const useResumeStore = defineStore('resume', () => {
 
   const featuredProjects = computed(() => projects.value.filter(p => p.featured))
 
-  const listedProjects = computed(() => sortedProjects.value.filter(p => !p.featured))
+  // 專案一覽：detailed 優先，同層級依開始時間新到舊（sortedProjects 已依時間排序，sort 為穩定排序）
+  const listedProjects = computed(() =>
+    sortedProjects.value
+      .filter(p => !p.featured)
+      .sort((a, b) => Number(!!b.detailed) - Number(!!a.detailed)),
+  )
 
   const sortedEducation = computed(() => {
     // 教育背景已按時間排序
@@ -41,6 +46,7 @@ export const useResumeStore = defineStore('resume', () => {
   })
 
   const aiApplication = computed(() => resumeData.value.ai)
+  const aiWorkflow = computed(() => resumeData.value.aiWorkflow)
 
   return {
     // State
@@ -50,6 +56,7 @@ export const useResumeStore = defineStore('resume', () => {
     projects,
     education,
     aiApplication,
+    aiWorkflow,
     personalWorks,
 
     // Getters

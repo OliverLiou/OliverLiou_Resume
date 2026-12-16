@@ -1,28 +1,32 @@
 <template>
   <div>
-    <IntroSection />
-    <FeaturedProjectsSection />
-    <ProjectsSection />
-    <ExperienceSection />
-    <PersonalCreationSection v-if="hasPersonalWorks" />
-    <ContactSection />
+    <IntroSection :index="indexOf('about')" />
+    <FeaturedProjectsSection :index="indexOf('featured')" />
+    <ProjectsSection :index="indexOf('projects')" />
+    <AiWorkflowSection v-if="hasAiWorkflow" :index="indexOf('ai-workflow')" />
+    <ExperienceSection :index="indexOf('experience')" />
+    <PersonalCreationSection v-if="hasPersonalWorks" :index="indexOf('personal-creation')" />
+    <ContactSection :index="indexOf('contact')" />
+    <ProjectDetailDrawer />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useResumeStore } from '~/stores/resume'
 
-// SEO Meta
+const { t } = useI18n()
+const resumeStore = useResumeStore()
+const sections = useResumeSections()
+
+const hasAiWorkflow = computed(() => Boolean(resumeStore.aiWorkflow))
+const hasPersonalWorks = computed(() => resumeStore.personalWorks.length > 0)
+const indexOf = (id: string) => sections.value.find(s => s.id === id)?.index ?? ''
+
+// SEO meta follows the active locale
 useHead({
-  title: '劉亦剛 Oliver Liou - 資深全端軟體工程師',
+  title: () => t('seo.title'),
   meta: [
-    {
-      name: 'description',
-      content: '9+ 年企業核心系統開發經驗，專注於 .NET Core、Vue / Nuxt 全端架構與 Oracle EBS / PLM 跨系統整合，交付多套長期穩定運行之製造業數位化平台。',
-    },
+    { name: 'description', content: () => t('seo.description') },
   ],
 })
-
-const resumeStore = useResumeStore()
-const hasPersonalWorks = computed(() => resumeStore.personalWorks.length > 0)
 </script>

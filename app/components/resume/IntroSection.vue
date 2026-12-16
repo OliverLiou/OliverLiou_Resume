@@ -1,81 +1,122 @@
 <template>
-  <section id="about" class="bg-default">
-    <UContainer class="max-w-5xl py-16 sm:py-24">
-      <div class="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-        <!-- Left: positioning, numbers, CTAs -->
-        <div class="order-2 lg:order-1">
-          <p class="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
-            {{ profile?.role }}
-          </p>
-          <h1 class="mt-3 text-5xl font-bold tracking-tight text-default sm:text-6xl">
-            {{ profile?.name }}
-          </h1>
-          <p class="mt-4 text-xl text-muted">
-            {{ profile?.headline }}
-          </p>
-          <p class="mt-3 max-w-xl text-base leading-7 text-muted">
-            {{ profile?.description }}
-          </p>
+  <SectionShell
+    id="about"
+    :index="index"
+    :title="t('section.about')"
+    rail-as="p"
+    labelledby="about-name"
+  >
+    <template #rail>
+      <UAvatar
+        :src="profile?.avatar"
+        :alt="profile?.name"
+        class="mt-8 hidden lg:inline-flex"
+        :ui="{ root: 'size-36 rounded-sm ring-1 ring-default', image: 'rounded-sm' }"
+      />
+    </template>
 
-          <!-- Key numbers -->
-          <div
-            v-if="profile?.stats?.length"
-            class="mt-10 flex divide-x divide-default"
-          >
-            <div
-              v-for="stat in profile.stats"
-              :key="stat.label"
-              class="px-6 first:pl-0"
-            >
-              <div class="text-2xl font-bold text-default">
-                {{ stat.value }}
-              </div>
-              <div class="mt-1 text-xs text-muted">
-                {{ stat.label }}
-              </div>
-            </div>
-          </div>
+    <div class="flex items-center gap-4">
+      <UAvatar
+        :src="profile?.avatar"
+        :alt="profile?.name"
+        class="lg:hidden"
+        :ui="{ root: 'size-16 rounded-sm ring-1 ring-default', image: 'rounded-sm' }"
+      />
+      <p class="ledger-label text-primary">
+        {{ profile?.role }}
+      </p>
+    </div>
 
-          <!-- CTAs -->
-          <div v-if="profile?.links?.length" class="mt-10 flex flex-wrap gap-3">
-            <UButton v-for="link in profile.links" :key="link.label" v-bind="link" />
-          </div>
+    <h1
+      id="about-name"
+      class="mt-5 text-[clamp(2.5rem,5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-highlighted"
+    >
+      {{ profile?.name }}
+    </h1>
+    <p class="mt-5 max-w-2xl text-pretty text-[1.375rem] font-medium leading-snug text-toned">
+      {{ profile?.headline }}
+    </p>
 
-          <!-- Education (footnote) -->
-          <p
-            v-if="education"
-            class="mt-12 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-default pt-6 text-sm text-muted"
-          >
-            <UIcon name="lucide:graduation-cap" class="size-4" />
-            <span>{{ education.school }} {{ education.degree }}（{{ education.period.start }}–{{ education.period.end }}）</span>
-            <UButton
-              v-if="education.thesis?.link"
-              :to="education.thesis.link"
-              target="_blank"
-              variant="link"
-              size="xs"
-              :label="`《${education.thesis.title}》`"
-            />
-          </p>
-        </div>
+    <!-- Concise bullet summary with semantic icons (falls back to description paragraph if omitted) -->
+    <ul
+      v-if="normalizedSummaryPoints.length"
+      class="mt-5 max-w-2xl space-y-3"
+    >
+      <li
+        v-for="(point, i) in normalizedSummaryPoints"
+        :key="i"
+        class="flex items-start gap-3"
+      >
+        <span
+          aria-hidden="true"
+          class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded border border-primary/15 bg-accent-soft text-primary"
+        >
+          <UIcon :name="point.icon" class="size-3.5" />
+        </span>
+        <p class="text-[0.96875rem] leading-7 text-default">
+          {{ point.text }}
+        </p>
+      </li>
+    </ul>
+    <p v-else class="body-copy mt-5 max-w-2xl text-pretty text-default">
+      {{ profile?.description }}
+    </p>
 
-        <!-- Right: avatar -->
-        <div class="order-1 lg:order-2">
-          <UAvatar
-            :src="profile?.avatar"
-            class="size-24 ring ring-default ring-offset-3 ring-offset-bg sm:size-32 lg:size-40"
-          />
-        </div>
-      </div>
-    </UContainer>
-  </section>
+    <!-- Key numbers (annual-report KPI row inside ContentPanel) -->
+    <ContentPanel
+      v-if="profile?.stats?.length"
+      padding="md"
+      class="mt-10"
+    >
+      <MetricGrid
+        :items="profile.stats"
+        variant="kpi"
+      />
+    </ContentPanel>
+
+    <!-- CTAs -->
+    <div v-if="primaryLink || secondaryLink" class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <UButton
+        v-if="primaryLink"
+        v-bind="primaryLink"
+        size="lg"
+        :ui="{ base: 'px-5' }"
+      />
+      <UButton
+        v-if="secondaryLink"
+        :label="secondaryLink.label"
+        :to="secondaryLink.to"
+        color="neutral"
+        variant="link"
+        size="lg"
+        trailing-icon="i-lucide-arrow-right"
+        :ui="{ base: 'px-0 text-highlighted hover:text-primary', trailingIcon: 'size-4' }"
+      />
+    </div>
+  </SectionShell>
 </template>
 
 <script setup lang="ts">
+import type { ButtonProps } from '@nuxt/ui'
 import { useResumeStore } from '~/stores/resume'
 
+defineProps<{
+  index?: string
+}>()
+
+const { t } = useI18n()
 const resumeStore = useResumeStore()
 
 const profile = computed(() => resumeStore.profile)
-const education = computed(() => resumeStore.education?.[0])
+
+const primaryLink = computed<ButtonProps | undefined>(() => profile.value?.links?.[0])
+const secondaryLink = computed<ButtonProps | undefined>(() => profile.value?.links?.[1])
+
+const normalizedSummaryPoints = computed(() =>
+  (profile.value?.summaryPoints ?? []).map(point =>
+    typeof point === 'string'
+      ? { text: point, icon: 'lucide:circle-check' }
+      : { text: point.text, icon: point.icon || 'lucide:circle-check' },
+  ),
+)
 </script>

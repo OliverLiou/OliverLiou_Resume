@@ -1,15 +1,33 @@
 {
+  "a11y": {
+    "closeMenu": "Close menu",
+    "externalLink": "Opens in a new tab",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "sectionNav": "Section navigation",
+    "skipToContent": "Skip to main content",
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle color theme"
+  },
   "common": {
     "error": "An error occurred",
     "loading": "Loading...",
     "noData": "No data available"
   },
   "contact": {
+    "copyEmail": "Copy email",
+    "copyFailed": "Copy failed. Please copy manually.",
+    "emailCopied": "Email copied",
     "subtitle": "If you are looking for a senior full-stack engineer experienced in mission-critical enterprise systems and cross-system integration, feel free to get in touch.",
     "title": "Contact"
   },
+  "education": {
+    "label": "Education",
+    "thesis": "Thesis"
+  },
   "experience": {
     "present": "Present",
+    "tenure": "{years} yrs",
     "title": "Work Experience"
   },
   "featured": {
@@ -17,13 +35,17 @@
     "deepDive": "Engineering Deep Dive",
     "deepDiveClose": "Collapse",
     "followUp": "What Came Next",
+    "followUpShort": "Next",
     "highlights": "Engineering Highlights",
     "metrics": "Results",
     "technologies": "Tech Stack"
   },
   "footer": {
     "builtWith": "Built with Nuxt 4 & Nuxt UI",
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© {year} {name}"
+  },
+  "header": {
+    "subtitle": "Senior Full-Stack Engineer"
   },
   "language": {
     "en": "English",
@@ -46,9 +68,20 @@
     "features": "Features",
     "keyFeature": "Key Feature",
     "ongoing": "Ongoing",
+    "otherProjects": "Other Projects",
     "period": "Period",
+    "stack": "Stack",
     "technologies": "Technologies",
     "title": "All Projects"
+  },
+  "punct": {
+    "colon": ": ",
+    "listSep": ", ",
+    "middot": " · ",
+    "parenClose": ")",
+    "parenOpen": " (",
+    "quoteClose": "”",
+    "quoteOpen": "“"
   },
   "section": {
     "about": "About Me",
@@ -79,6 +112,10 @@
       "eyebrow": "All Projects",
       "intro": "Second-generation architecture refactoring, raw material procurement automation, and internal-external collaboration platforms."
     }
+  },
+  "seo": {
+    "description": "9+ years building and maintaining enterprise manufacturing systems with .NET Core, Vue / Nuxt, SQL Server, and Oracle EBS / PLM cross-system integrations.",
+    "title": "Oliver Liou — Senior Full-Stack Engineer"
   },
   "settings": {
     "language": "Language",

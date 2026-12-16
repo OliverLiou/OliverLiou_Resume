@@ -1,29 +1,95 @@
 {
+  "a11y": {
+    "closeMenu": "關閉選單",
+    "externalLink": "於新分頁開啟",
+    "mainNav": "主導覽列",
+    "openMenu": "開啟選單",
+    "sectionNav": "章節導覽",
+    "skipToContent": "跳至主要內容",
+    "switchLanguage": "切換顯示語言",
+    "toggleTheme": "切換深淺色主題"
+  },
+  "aiWorkflow": {
+    "loop": {
+      "ariaStepper": "四步 AI 開發迴圈",
+      "habitsTitle": "日常工程習慣",
+      "intro": "改碼前先對齊計畫，確認無誤後才進入實作與驗證。",
+      "title": "核心開發迴圈與工程習慣"
+    },
+    "scenarios": {
+      "intro": "依任務類型調整切入點，讓 AI 輔助加速而非取代工程判斷。",
+      "title": "典型工作場景與切入點"
+    },
+    "usage": {
+      "ariaActivityChart": "三大主要 AI 工具近 {months} 個月逐月會話數堆疊長條圖",
+      "ariaTabs": "切換 AI 使用紀錄圖表視圖",
+      "ariaTokenChart": "三大主要 AI 工具自 {start} 起逐月 Token 用量堆疊長條圖",
+      "axis": {
+        "sessions": "會話數",
+        "tokens": "百萬 Token"
+      },
+      "footnote": "僅計 GitHub Copilot（含前期 VS Code Chat）、Antigravity CLI、Claude Code 本機紀錄（不估費用）；{start} 起收錄完整 Token，* 為當月累積中。",
+      "intro": "近 {months} 個月三大主力工具使用軌跡，從 IDE 對話演進至命令列協作。",
+      "scope": "主要使用工具統計",
+      "tabs": {
+        "activity": "活躍軌跡（{months} 個月）",
+        "tokens": "Token 用量（{start} 起）"
+      },
+      "title": "長期實踐與工具演進",
+      "tools": {
+        "antigravity": "Antigravity CLI",
+        "claudeCode": "Claude Code",
+        "copilot": "GitHub Copilot"
+      },
+      "tooltip": {
+        "activeDays": "活躍日數",
+        "daysUnit": "{count} 天",
+        "partialTag": "累積中",
+        "sessionsUnit": "{count} 次",
+        "totalSessions": "月合計會話",
+        "totalTokens": "月合計用量"
+      }
+    }
+  },
   "common": {
     "error": "發生錯誤",
     "loading": "載入中...",
     "noData": "暫無資料"
   },
   "contact": {
+    "copyEmail": "複製 Email",
+    "copyFailed": "複製失敗，請手動複製",
+    "emailCopied": "已複製 Email",
     "subtitle": "如果您正在尋找熟悉企業核心系統開發、跨系統整合與全端交付的資深工程師，歡迎隨時透過以下管道聯繫交流。",
     "title": "聯絡方式"
   },
+  "education": {
+    "label": "學歷",
+    "thesis": "論文"
+  },
   "experience": {
     "present": "至今",
-    "title": "工作經歷"
+    "tenure": "{years} 年",
+    "title": "經歷與學歷"
   },
   "featured": {
     "background": "專案背景",
-    "deepDive": "深入了解工程實作",
+    "caseLabel": "精選案例",
+    "deepDive": "工程實作剖析",
     "deepDiveClose": "收合",
     "followUp": "後續架構延伸",
+    "followUpShort": "延伸",
     "highlights": "核心工程實作",
     "metrics": "營運實績",
+    "openDetail": "閱讀案例詳情",
     "technologies": "技術棧"
   },
   "footer": {
-    "builtWith": "使用 Nuxt 4 與 Nuxt UI 建立",
-    "copyright": "© {year} {name}. 版權所有。"
+    "builtWith": "以 Nuxt 4 與 Nuxt UI 建置",
+    "copyright": "© {year} {name}"
+  },
+  "header": {
+    "subtitle": "資深全端軟體工程師"
   },
   "language": {
     "en": "English",
@@ -31,8 +97,9 @@
   },
   "nav": {
     "about": "關於我",
+    "aiWorkflow": "AI 工作法",
     "contact": "聯絡方式",
-    "experience": "工作經歷",
+    "experience": "經歷與學歷",
     "featured": "精選專案",
     "personalCreation": "個人創作",
     "projects": "專案一覽"
@@ -42,29 +109,49 @@
     "title": "個人創作"
   },
   "project": {
+    "caseLabel": "專案案例",
+    "closeDetail": "關閉案例詳情",
     "description": "專案描述",
     "features": "主要功能",
     "keyFeature": "關鍵功能",
+    "moreMetrics": "補充實績",
     "ongoing": "持續更新中",
+    "openDetail": "查看詳情",
+    "otherProjects": "其他專案",
     "period": "專案期間",
+    "stack": "技術棧",
     "technologies": "使用技術",
     "title": "專案一覽"
   },
+  "punct": {
+    "colon": "：",
+    "listSep": "、",
+    "middot": " · ",
+    "parenClose": "）",
+    "parenOpen": "（",
+    "quoteClose": "》",
+    "quoteOpen": "《"
+  },
   "section": {
     "about": "關於我",
+    "aiWorkflow": "AI 工作法",
     "contact": "聯絡方式",
-    "experience": "工作經歷",
+    "experience": "經歷與學歷",
     "featured": "精選專案",
     "personalCreation": "個人創作",
     "projects": "專案一覽"
   },
   "sectionHeader": {
+    "aiWorkflow": {
+      "eyebrow": "AI Workflow",
+      "intro": "以本機使用紀錄與固定開發紀律，維持可控的 AI 協作交付。"
+    },
     "contact": {
       "eyebrow": "Contact",
       "intro": "如果您正在尋找熟悉企業核心系統開發、跨系統整合與全端交付的資深工程師，歡迎隨時透過以下管道聯繫交流。"
     },
     "experience": {
-      "eyebrow": "Experience",
+      "eyebrow": "Experience & Education",
       "intro": "九年在同一家製造業企業，從維護既有桌面系統起步，一路成長為負責核心系統建置與架構演進的資深全端工程師。"
     },
     "featured": {
@@ -79,6 +166,10 @@
       "eyebrow": "All Projects",
       "intro": "二代架構重構、大宗原料採購自動化與內外部協作平台。"
     }
+  },
+  "seo": {
+    "description": "9+ 年企業核心系統開發經驗，專注於 .NET Core、Vue / Nuxt 全端架構與 Oracle EBS / PLM 跨系統整合，交付多套長期穩定運行之製造業數位化平台。",
+    "title": "劉亦剛 Oliver Liou — 資深全端軟體工程師"
   },
   "settings": {
     "language": "語言",

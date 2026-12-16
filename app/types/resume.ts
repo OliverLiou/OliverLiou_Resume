@@ -5,13 +5,20 @@
 import type { ButtonProps, TreeItem } from "@nuxt/ui"
 
 // Profile
+export type ProfileSummaryPoint = string | {
+  text: string
+  icon?: string
+}
+
 export interface Profile {
   name: string
   title: string
   role: string
   headline: string
-  description: string,
-  links: ButtonProps[],
+  description: string
+  /** Concise bullet highlights rendered in the hero (falls back to description when omitted) */
+  summaryPoints?: ProfileSummaryPoint[]
+  links: ButtonProps[]
   avatar: string
   contacts: {
     email: string
@@ -89,16 +96,26 @@ export interface Project {
   description: string
   period?: Period
   technologies: string[]
+  /** Two core framework labels highlighted on outer summary cards (remainder shown as +N) */
+  primaryTechnologies?: string[]
   features: featureItem[]
   featured?: boolean
   detailed?: boolean
   tagline?: string
+  /** Ultra-concise 1-line summary for first-layer project cards (falls back to tagline) */
+  cardSummary?: string
+  /** Single standout metric displayed on compact project cards */
+  headlineMetric?: ProjectMetric
+  /** Concise short labels displayed on featured project cards (falls back to highlights[].label) */
+  cardHighlights?: string[]
   background?: string
   metrics?: ProjectMetric[]
   highlights?: featureItem[]
   deepDive?: DeepDiveItem[]
   deepDiveMetrics?: string[]
   followUp?: ProjectFollowUp
+  /** Stable in-page anchor id (locale-independent), e.g. target of a followUp link */
+  anchor?: string
 }
 
 // Personal creation (Side Project)
@@ -159,6 +176,69 @@ export interface AiApplicationData {
   knowledgeTopics: AiKnowledgeTopic[]
 }
 
+// AI Workflow Section (04)
+export type AiUsageToolKey = 'copilot' | 'antigravity' | 'claudeCode'
+
+export interface AiUsageToolMonthly {
+  activeDays: number
+  sessions: number
+  tokens: number | null
+}
+
+export interface AiUsageMonthlyRecord {
+  month: string
+  activeDays: number
+  sessions: number
+  prompts: number
+  tokenMeasurable: boolean
+  totalTokens: number | null
+  byTool: Record<AiUsageToolKey, AiUsageToolMonthly>
+}
+
+export interface AiUsageDataset {
+  meta: {
+    updatedAt: string
+    rangeStart: string
+    rangeEnd: string
+    tokenTrackingStart: string
+    isLatestMonthPartial: boolean
+    scope: string
+    tools: AiUsageToolKey[]
+  }
+  summary: {
+    monthsCount: number
+    activeDays: number
+    sessions: number
+    prompts: number
+    measurableTokens: number
+  }
+  monthly: AiUsageMonthlyRecord[]
+}
+
+export interface AiWorkflowStep {
+  code: string
+  title: string
+  description: string
+  highlight?: boolean
+}
+
+export interface AiWorkflowHabit {
+  title: string
+  description: string
+}
+
+export interface AiWorkflowScenario {
+  label: string
+  description: string
+}
+
+export interface AiWorkflowData {
+  steps: AiWorkflowStep[]
+  loopNote: string
+  habits: AiWorkflowHabit[]
+  scenarios: AiWorkflowScenario[]
+}
+
 // Store State
 export interface ResumeState {
   profile: Profile | null
@@ -167,6 +247,7 @@ export interface ResumeState {
   projects: Project[]
   education: Education[]
   ai: AiApplicationData
+  aiWorkflow?: AiWorkflowData
   personalWorks: PersonalWork[]
 }
 

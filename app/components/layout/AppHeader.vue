@@ -1,148 +1,135 @@
 <template>
-  <header class="sticky top-0 z-10 border-b border-default bg-default/80 backdrop-blur-sm">
-    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <!-- Left: Logo + Title -->
-      <a href="#about" class="flex shrink-0 items-center gap-3">
-        <img :src="logo" alt="Oliver Liou logo" class="size-10 rounded-[10px] object-cover">
-        <span class="leading-tight">
-          <span class="block text-base font-bold text-default">Oliver Liou</span>
-          <span class="block text-xs text-muted">Senior Full-Stack Engineer</span>
-        </span>
-      </a>
+  <UHeader
+    v-model:open="menuOpen"
+    mode="slideover"
+    to="#about"
+    :toggle="{ 'aria-label': menuOpen ? t('a11y.closeMenu') : t('a11y.openMenu') }"
+    :menu="{ side: 'right' }"
+    :ui="{
+      root: 'bg-default/85',
+      container: 'px-5 sm:px-8',
+      left: 'min-w-0',
+      title: 'min-w-0 items-center gap-3',
+      center: 'hidden lg:flex lg:self-stretch',
+      right: 'lg:flex-none',
+      body: 'px-5 py-6',
+    }"
+  >
+    <template #title>
+      <img :src="logo" alt="" class="size-8 shrink-0 rounded-sm">
+      <span class="min-w-0 leading-tight">
+        <span class="block truncate text-[0.9375rem] font-semibold text-highlighted">Oliver Liou</span>
+        <span class="block truncate text-xs font-normal text-muted">{{ t('header.subtitle') }}</span>
+      </span>
+    </template>
 
-      <!-- Right: Navigation + Settings (desktop) -->
-      <div class="hidden items-center gap-1 md:flex">
-        <UNavigationMenu
-          :items="navigationItems"
-          :ui="{ link: 'px-3 py-2 text-sm' }"
-        />
+    <!-- Desktop navigation (scrollspy) -->
+    <UNavigationMenu
+      :items="navItems"
+      highlight
+      highlight-color="primary"
+      :aria-label="t('a11y.mainNav')"
+      class="h-full"
+      :ui="{
+        list: 'h-full',
+        item: 'h-full',
+        link: [
+          'h-full px-2 xl:px-2.5 py-0 text-sm font-medium whitespace-nowrap text-muted hover:text-highlighted before:hidden',
+          'data-active:text-highlighted',
+          'after:bottom-0 after:inset-x-2 xl:after:inset-x-2.5 after:h-0.5 after:rounded-none',
+        ],
+      }"
+    />
+
+    <template #right>
+      <div class="hidden items-center gap-1 lg:flex">
+        <LocaleToggle />
         <USeparator orientation="vertical" class="mx-1 h-4" />
-        <UDropdownMenu :items="settingsMenuItems">
-          <UButton
-            icon="i-lucide-settings"
-            color="neutral"
-            variant="ghost"
-            aria-label="Settings"
-          />
-          <template #theme-item="{ item }">
-            <UIcon :name="item.icon" class="size-4" />
-            <span class="flex-1">{{ item.label }}</span>
-            <UColorModeSwitch />
-          </template>
-        </UDropdownMenu>
+        <UColorModeButton :aria-label="t('a11y.toggleTheme')" />
       </div>
+    </template>
 
-      <!-- Right: Navigation + Settings (mobile) -->
-      <div class="flex items-center gap-1 md:hidden">
-        <UDropdownMenu :items="settingsMenuItems">
-          <UButton
-            icon="i-lucide-settings"
-            color="neutral"
-            variant="ghost"
-            aria-label="Settings"
-          />
-          <template #theme-item="{ item }">
-            <UIcon :name="item.icon" class="size-4" />
-            <span class="flex-1">{{ item.label }}</span>
-            <UColorModeSwitch />
-          </template>
-        </UDropdownMenu>
-        <UDropdownMenu :items="mobileNavItems">
-          <UButton
-            icon="i-lucide-menu"
-            color="neutral"
-            variant="ghost"
-            aria-label="Menu"
-          />
-        </UDropdownMenu>
-      </div>
-    </div>
-  </header>
+    <!-- Mobile / tablet slideover -->
+    <template #body>
+      <UNavigationMenu
+        :items="mobileNavItems"
+        orientation="vertical"
+        :aria-label="t('a11y.mainNav')"
+        :ui="{
+          link: [
+            'py-3 px-3 text-lg font-medium text-toned before:rounded-sm',
+            'data-active:text-highlighted data-active:before:bg-accent-soft',
+          ],
+        }"
+      >
+        <template #item-leading="{ item }">
+          <span aria-hidden="true" class="w-6 shrink-0 font-mono text-xs text-muted tabular-nums">{{ item.index }}</span>
+        </template>
+      </UNavigationMenu>
+
+      <USeparator class="my-6" />
+
+      <dl class="space-y-4 px-3">
+        <div class="flex items-center justify-between gap-4">
+          <dt class="ledger-label text-muted">{{ t('settings.language') }}</dt>
+          <dd><LocaleToggle size="md" /></dd>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <dt class="ledger-label text-muted">{{ t('settings.theme') }}</dt>
+          <dd><UColorModeSwitch :aria-label="t('a11y.toggleTheme')" /></dd>
+        </div>
+      </dl>
+    </template>
+  </UHeader>
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from '#ui/types'
-import { useResumeStore } from '~/stores/resume'
+import type { NavigationMenuItem } from '@nuxt/ui'
 import logo from '/assets/images/logo-oliver.svg'
 
-const { t, locale, setLocale, locales } = useI18n()
-const resumeStore = useResumeStore()
+const { t } = useI18n()
+const sections = useResumeSections()
+const menuOpen = ref(false)
 
-const hasPersonalWorks = computed(() => resumeStore.personalWorks.length > 0)
+const sectionIds = computed(() => sections.value.map(s => s.id))
+const activeSection = useActiveSection(sectionIds)
 
-// Navigation items for UNavigationMenu
-const navigationItems = computed<NavigationMenuItem[][]>(() => [
-  [
-    {
-      value: 'about',
-      label: t('nav.about'),
-      to: '#about',
-    },
-    {
-      value: 'featured',
-      label: t('nav.featured'),
-      to: '#featured',
-    },
-    {
-      value: 'projects',
-      label: t('nav.projects'),
-      to: '#projects',
-    },
-    {
-      value: 'experience',
-      label: t('nav.experience'),
-      to: '#experience',
-    },
-    ...(hasPersonalWorks.value
-      ? [
-          {
-            value: 'personalCreation',
-            label: t('nav.personalCreation'),
-            to: '#personal-creation',
-          },
-        ]
-      : []),
-    {
-      value: 'contact',
-      label: t('nav.contact'),
-      to: '#contact',
-    },
-  ],
-])
-
-// Mobile navigation (flat list for the dropdown menu)
-const mobileNavItems = computed(() => [
-  navigationItems.value[0].map(item => ({
-    label: item.label,
-    to: item.to,
+const navItems = computed<NavigationMenuItem[]>(() =>
+  sections.value.map(section => ({
+    label: t(`nav.${section.key}`),
+    to: `#${section.id}`,
+    index: section.index,
+    active: activeSection.value === section.id,
   })),
-])
+)
 
-// Settings menu items (language + theme)
-const settingsMenuItems = computed(() => [
-  [
-    {
-      label: t('settings.language'),
-      icon: 'i-heroicons-language',
-      children: locales.value.map(loc => ({
-        label: loc.name,
-        icon: locale.value === loc.code ? 'i-heroicons-check' : undefined,
-        onSelect: () => changeLanguage(loc.code)
-      }))
-    }
-  ],
-  [
-    {
-      label: t('settings.theme'),
-      icon: 'lucide:sun-moon',
-      slot: 'theme-item'
-    }
-  ]
-])
+// The slideover's body scroll lock interrupts the router's hash scroll,
+// so remember the chosen section and scroll once the lock has been released.
+let pendingSection = ''
 
+const mobileNavItems = computed<NavigationMenuItem[]>(() =>
+  navItems.value.map(item => ({
+    ...item,
+    onSelect: () => {
+      pendingSection = String(item.to).slice(1)
+      menuOpen.value = false
+    },
+  })),
+)
 
-// Handle language change
-const changeLanguage = (code: "zh-tw" | "en") => {
-  setLocale(code)
+function scrollWhenUnlocked(id: string, attempt = 0) {
+  const locked = document.body.style.overflow === 'hidden'
+  if (locked && attempt < 90) {
+    requestAnimationFrame(() => scrollWhenUnlocked(id, attempt + 1))
+    return
+  }
+  document.getElementById(id)?.scrollIntoView()
 }
+
+watch(menuOpen, (open) => {
+  if (open || !pendingSection) return
+  const id = pendingSection
+  pendingSection = ''
+  requestAnimationFrame(() => scrollWhenUnlocked(id))
+})
 </script>

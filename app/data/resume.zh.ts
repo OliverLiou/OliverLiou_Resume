@@ -18,7 +18,21 @@ export const resumeDataZh: ResumeState = {
     title: '資深全端軟體工程師',
     role: 'Senior Full-Stack Engineer',
     headline: '專注於企業核心系統與跨系統整合的全端工程師',
-    description: '累積 9+ 年製造業企業系統開發與維運經驗，深耕 ASP.NET Core（C#）、Vue / Nuxt 與 SQL Server，長期處理 Oracle EBS、PLM 與外部供應商介面整合。擅長將仰賴人工與 Excel 的複雜業務流程，轉化為可長期穩定運作的數位化系統，並持續推動系統架構升級與工程效率優化。',
+    description: '累積 9+ 年製造業企業系統開發與維運經驗，深耕 ASP.NET Core、Vue / Nuxt 與 SQL Server，長期處理跨系統與外部系統介面整合，將複雜作業流程轉化為長期穩定運作的數位化系統。',
+    summaryPoints: [
+      {
+        icon: 'lucide:layers',
+        text: '9+ 年製造業企業系統全端開發與維運（ASP.NET Core、Vue / Nuxt、SQL Server）',
+      },
+      {
+        icon: 'lucide:workflow',
+        text: '長期處理跨系統與外部系統介面整合，將人工與 Excel 流程轉化為穩定系統',
+      },
+      {
+        icon: 'lucide:sparkles',
+        text: '持續推動既有系統架構升級，並以可驗證的工程紀律整合 AI 協作工作流',
+      },
+    ],
     links: [
       {
         label: '看精選專案',
@@ -62,10 +76,10 @@ export const resumeDataZh: ResumeState = {
             end: '2020',
           },
           descriptions: [
-            '負責公司既有 WinForm 內部系統之日常維運、功能擴充與問題排查，深入理解製造業生管、採購與報價等現場作業流程。',
-            '承接新系統初期開發任務，並系統性進修 Web MVC 與前後端分離架構，為後續企業系統全面 Web 化奠定技術基礎。',
+            '負責廠內 WinForm 系統維運與問題排查，深耕製造業現場流程。',
+            '承接新系統初期開發並進修 Web MVC，奠定全端轉型基礎。',
           ],
-          technologies: ['C#', 'WinForm', 'MySQL', 'SQL Server', 'Microsoft Office'],
+          technologies: ['C#', 'WinForm', 'MySQL', 'SQL Server'],
         },
         {
           icon: 'mdi:roman-numeral-2',
@@ -75,11 +89,10 @@ export const resumeDataZh: ResumeState = {
             end: '2024',
           },
           descriptions: [
-            '承接系統分析規格，從 0 到 1 獨立負責「報價系統」（49 人、跨 23 部門、15 角色）之系統設計與全端實作（不含系統分析），打通 PLM 雙向同步與 11 大類跨部門並行報價流程。',
-            '承接 SA 規格完成「節拍生產排程系統」（55.6 萬筆排程、每月 37–40 條產線）與「鋼捲原料採購與庫存推移管理系統」（Oracle EBS 三階段核發閉環）全端實作與長期維運。',
-            '推動既有 WinForm 桌面系統轉型為前後端分離 Web 架構，建立共用模組與後端異動稽核 Log 機制，強化系統可維護性與資料可追溯性。',
+            '獨立設計實作跨部門報價系統，並承接節拍排程與鋼捲系統實作。',
+            '推動 WinForm 轉型前後端分離架構，建立共用模組與稽核日誌。',
           ],
-          technologies: ['.NET 5 / 6', 'EF Core', 'Dapper', 'Hangfire', 'Nuxt 2', 'SQL Server', 'Oracle EBS', 'NPOI'],
+          technologies: ['.NET 5 / 6', 'Nuxt 2', 'Hangfire', 'SQL Server', 'Oracle EBS'],
         },
         {
           icon: 'mdi:roman-numeral-3',
@@ -89,11 +102,10 @@ export const resumeDataZh: ResumeState = {
             end: '至今',
           },
           descriptions: [
-            '主導新一代企業系統技術棧升級，導入 .NET 8 + Nuxt 3（Vue 3 / Pinia），完成「快速報價系統」從 0 到 1 獨立系統設計與實作（承接 SA 規格，不含系統分析）及「模具驗收協作平台」全端交付。',
-            '完成鋼捲系統每 4 小時自動推移與即時 ERP 庫存重構，並導入 Microsoft Entra SSO，強化企業系統單一登入與身份驗證機制。',
-            '將 AI 輔助開發與規格驅動（Spec-Driven）工作流導入日常開發、需求拆解與除錯流程，持續提升交付品質與維護效率。',
+            '推動新一代系統升級 .NET 8 / Nuxt 3，並導入 Microsoft Entra SSO。',
+            '建立「先核對計畫、再實作驗證」的 AI 工程協作紀律。',
           ],
-          technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'TypeScript', 'SQL Server', 'Oracle EBS', 'Microsoft Entra SSO', 'Azure DevOps'],
+          technologies: ['.NET 8', 'Nuxt 3', 'TypeScript', 'Microsoft Entra SSO', 'Azure DevOps'],
         },
       ],
     },
@@ -161,10 +173,13 @@ export const resumeDataZh: ResumeState = {
         start: '2021-01',
         end: '至今',
       },
-      technologies: ['.NET 5', 'EF Core', 'Dapper', 'Nuxt 2', 'SQL Server', 'Oracle (PLM / EBS)', 'Active Directory', 'NPOI'],
+      technologies: ['.NET 5', 'Nuxt 2', 'SQL Server', 'Oracle (PLM / EBS)', 'EF Core', 'Dapper', 'Active Directory', 'NPOI'],
+      primaryTechnologies: ['.NET 5', 'Nuxt 2'],
       features: [],
       featured: true,
       tagline: '車用零組件新專案跨部門成本報價平台，串聯並行協作與 PLM 雙向同步。',
+      cardSummary: '跨 23 部門新專案報價平台，串聯並行協作與 PLM。',
+      cardHighlights: ['15 角色並行分派', '雙模式 BOM 改版繼承', 'PLM 雙向同步'],
       background:
         '取代過去十餘個單位以 Excel 往返報價造成的版本混亂與進度黑箱。承接系統分析規格，從 0 到 1 獨立負責系統設計與全端實作（不含系統分析）。',
       metrics: [
@@ -220,10 +235,13 @@ export const resumeDataZh: ResumeState = {
         start: '2021-03',
         end: '至今',
       },
-      technologies: ['.NET 5', 'EF Core', 'Dapper.Oracle', 'Hangfire', 'Nuxt 2', 'VXE-Table', 'SQL Server', 'Oracle EBS', 'BarTender COM'],
+      technologies: ['.NET 5', 'Nuxt 2', 'Hangfire', 'Oracle EBS', 'EF Core', 'Dapper.Oracle', 'VXE-Table', 'SQL Server', 'BarTender COM'],
+      primaryTechnologies: ['.NET 5', 'Nuxt 2'],
       features: [],
       featured: true,
       tagline: '製造現場月度日節拍排程核心系統，整合多約束演算法、ERP 實績與標籤自動化。',
+      cardSummary: '製造現場日節拍排程引擎，整合多約束演算法與 ERP。',
+      cardHighlights: ['多約束日節拍演算法', '每 30 分鐘 ERP 同步', '狀態機與標籤自動化'],
       background:
         '解決人工 Excel 拆解數千料號日節拍計畫耗時且與現場完工脫節的痛點。依系統分析規格負責全端實作與長期維運，涵蓋排程、負荷試算與未達標檢討。',
       metrics: [
@@ -267,6 +285,7 @@ export const resumeDataZh: ResumeState = {
     },
     {
       name: '快速報價系統',
+      anchor: 'project-quick-quote',
       nameEn: 'Quickly Price Quotation Program',
       description:
         '二代 BOM 成本試算平台，以 .NET 8 + Nuxt 3 突破舊件人工查價瓶頸。',
@@ -274,10 +293,13 @@ export const resumeDataZh: ResumeState = {
         start: '2024-09',
         end: '至今',
       },
-      technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'Pinia', 'SQL Server', 'Oracle EBS', 'Active Directory', 'NPOI'],
+      technologies: ['.NET 8', 'Nuxt 3', 'Oracle EBS', 'EF Core 8', 'Vue 3', 'Pinia', 'SQL Server', 'Active Directory', 'NPOI'],
+      primaryTechnologies: ['.NET 8', 'Nuxt 3'],
       features: [],
       detailed: true,
       tagline: '二代 BOM 成本試算平台，以 .NET 8 + Nuxt 3 突破舊件人工查價瓶頸。',
+      cardSummary: '二代 .NET 8 試算平台，跨模組自動取價、核心碼精簡 60%。',
+      headlineMetric: { value: '1–2 月 → 1 週', label: '舊件報價週期改善' },
       background:
         '鎖定舊件人工查 Oracle EBS 耗時 1～2 個月的痛點，承接系統分析規格從 0 到 1 獨立設計與實作（不含系統分析），最快 1 週內完成報價；目前於核心座椅線試點中。',
       highlights: [
@@ -319,10 +341,13 @@ export const resumeDataZh: ResumeState = {
         start: '2022-08',
         end: '至今',
       },
-      technologies: ['.NET 6', 'EF Core 6', 'Dapper.Oracle', 'Hangfire', 'Nuxt 2', 'SQL Server', 'Oracle EBS', 'NPOI'],
+      technologies: ['.NET 6', 'Hangfire', 'Oracle EBS', 'EF Core 6', 'Dapper.Oracle', 'Nuxt 2', 'SQL Server', 'NPOI'],
+      primaryTechnologies: ['.NET 6', 'Nuxt 2'],
       features: [],
       detailed: true,
       tagline: '大宗鋼捲採購與庫存推移系統，打通上游鋼廠 API 與 Oracle EBS 核發閉環。',
+      cardSummary: '串接上游鋼廠 API、4 小時自動推移與 EBS 三階段核發閉環。',
+      headlineMetric: { value: '近 5 年 · 100%', label: '連續推移 · 184 批全核准' },
       background:
         '依系統分析規格負責全端實作與長期維運，以自動化排程取代人工下載對帳與 ERP 登打。由專責採購窗口集中操作，連續穩定運作近 5 年，2025 年重構為每 4 小時自動推移。',
       highlights: [
@@ -364,13 +389,23 @@ export const resumeDataZh: ResumeState = {
         start: '2025-04',
         end: '至今',
       },
-      technologies: ['.NET 8', 'EF Core 8', 'Nuxt 3', 'Vue 3', 'Pinia', 'SQL Server', 'Active Directory', 'NPOI', 'jsPDF'],
+      technologies: ['.NET 8', 'Nuxt 3', 'NPOI', 'EF Core 8', 'Vue 3', 'Pinia', 'SQL Server', 'Active Directory', 'jsPDF'],
+      primaryTechnologies: ['.NET 8', 'Nuxt 3'],
       tagline: '依系統分析規格以 .NET 8 + Nuxt 3 實作之模夾治檢具內外部驗收平台。',
+      cardSummary: '串聯廠內外帳號與動態表單，純記憶體 NPOI 嵌圖匯出 ZIP。',
+      headlineMetric: { value: '337 件零件', label: '廠內外雙軌單客戶試點' },
+      background:
+        '解決模具與治檢具驗收資料分散於廠內多部門與多家外部供應商的痛點。依系統分析規格以 .NET 8 + Nuxt 3 負責全端實作與維護，目前完成主力車廠單客戶 2 件專案試點。',
       features: [
         {
           label: '廠內外協作與純記憶體嵌圖匯出',
           description: '整合廠內 AD 與外部供應商雙軌帳號及客戶動態表單，後端以 NPOI 精準嵌圖並於純記憶體打包 ZIP 串流下載；已完成主力車廠單客戶 2 專案試點（337 件零件、309 MB 照片包）。',
         },
+      ],
+      deepDiveMetrics: [
+        '337 件零件 100% 派工',
+        '309 MB 照片與匯出包',
+        '廠內 6 人 + 廠外 8 家供應商',
       ],
     },
   ],
@@ -396,7 +431,7 @@ export const resumeDataZh: ResumeState = {
         icon: 'lucide:bot',
         items: [
           '熟悉 GitHub Copilot CLI，應用於需求拆解、程式開發與技術文件。',
-          '採 Spec-driven 方式，先釐清規格與需求邊界，再進入實作，提升交付一致性。',
+          '先透過計畫核對釐清改動邊界，再進入實作與驗證，提升交付一致性。',
           '將 AI 融入工程流程，縮短從需求理解到實作交付的迭代週期。',
         ],
       },
@@ -507,6 +542,68 @@ export const resumeDataZh: ResumeState = {
       { name: '摘要整理', input: undefined, tools: undefined, outputLink: undefined },
       { name: '簡報規劃', input: undefined, tools: undefined, outputLink: undefined },
       { name: '圖文生成', input: undefined, tools: undefined, outputLink: undefined },
+    ],
+  },
+  aiWorkflow: {
+    steps: [
+      {
+        code: '01',
+        title: '產生計畫',
+        description: '先盤點現況，列出改動方案',
+      },
+      {
+        code: '02',
+        title: '人工核對',
+        description: '檢視範圍與風險，未對齊退回',
+        highlight: true,
+      },
+      {
+        code: '03',
+        title: '認知同步',
+        description: '確認邊界與驗收條件',
+      },
+      {
+        code: '04',
+        title: '開始實作',
+        description: '核准後改碼並執行驗證',
+      },
+    ],
+    loopNote: '步驟 02 未對齊時退回步驟 01 調整，確認後才放行實作。',
+    habits: [
+      {
+        title: '計畫對齊後才改碼',
+        description: '先審方案再放行編輯，避免方向偏移。',
+      },
+      {
+        title: '先盤點根因再動手',
+        description: '定位檔案與事實依據，不憑猜測修改。',
+      },
+      {
+        title: '依風險執行對應驗證',
+        description: '建置、diff、唯讀查核與實機確認把關。',
+      },
+      {
+        title: '以 Skill 固化工程規範',
+        description: '善用可重用規範，維持提交與產出一致。',
+      },
+    ],
+    scenarios: [
+      {
+        label: '舊系統盤點',
+        description: '唯讀掃描結構與依賴，快速釐清多年專案脈絡。',
+      },
+      {
+        label: '異常除錯定位',
+        description: '提供錯誤與檔案路徑，收斂根因假說後再修補。',
+      },
+      {
+        label: '功能與重構實作',
+        description: '依核對計畫分步改碼，維持既有架構與型別一致。',
+      },
+      {
+        label: '交付前收尾查核',
+        description: '執行建置、diff 檢視與規範提交，降低回歸風險。',
+      },
     ],
   },
   // 個人創作：以履歷內容創作的歌曲完成後再填入；為空時區塊不顯示

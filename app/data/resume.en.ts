@@ -270,6 +270,7 @@ export const resumeDataEn: ResumeState = {
     },
     {
       name: 'Quickly Price Quotation Program',
+      anchor: 'project-quick-quote',
       nameEn: 'Quickly Price Quotation Program',
       description:
         'Second-generation BOM cost estimation platform built on .NET 8 + Nuxt 3 to eliminate manual legacy-part pricing bottlenecks.',

@@ -1,16 +1,130 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+/* ------------------------------------------------------------------
+ * Plan A "Ledger" design tokens
+ * - Primary scale: steel blue (light #1F4E79 / dark #8DB8E2)
+ * - Neutral semantics: paper white & ink (overrides Nuxt UI defaults)
+ * ---------------------------------------------------------------- */
+@theme static {
+  --font-sans: "IBM Plex Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang TC", "Microsoft JhengHei", monospace;
+
+  --color-steel-50: #eef4fa;
+  --color-steel-100: #dce8f3;
+  --color-steel-200: #bbd2e8;
+  --color-steel-300: #8db8e2;
+  --color-steel-400: #5e95c9;
+  --color-steel-500: #3b74a8;
+  --color-steel-600: #2a5f8f;
+  --color-steel-700: #1f4e79;
+  --color-steel-800: #1a3f61;
+  --color-steel-900: #16324c;
+  --color-steel-950: #0e2032;
+}
+
+@theme inline {
+  --color-surface: var(--ui-surface);
+  --color-accent-soft: var(--ui-accent-soft);
 }
 
 :root {
-  --ui-primary: var(--ui-color-secondary-500);
-  --ui-secondary: var(--ui-color-primary-500);
-  --ui-success: var(--ui-color-success-500);
-  --ui-info: var(--ui-color-info-500);
-  --ui-warning: var(--ui-color-warning-500);
-  --ui-error: var(--ui-color-error-500);
+  --ui-radius: 0.25rem;
+  --ui-container: 72rem;
+  --ui-header-height: 3.5rem;
+
+  --ui-primary: var(--ui-color-primary-700);
+
+  --ui-bg: #fafaf8;
+  --ui-bg-muted: #f3f4f1;
+  --ui-bg-elevated: #ecede9;
+  --ui-bg-accented: #e4e4df;
+  --ui-bg-inverted: #14171c;
+
+  --ui-border: #e4e4df;
+  --ui-border-muted: #ecece8;
+  --ui-border-accented: #c9cac3;
+  --ui-border-inverted: #14171c;
+
+  --ui-text-dimmed: #7a808b;
+  --ui-text-muted: #5b6270;
+  --ui-text-toned: #3e444e;
+  --ui-text: #2b3038;
+  --ui-text-highlighted: #14171c;
+  --ui-text-inverted: #ffffff;
+
+  --ui-surface: #ffffff;
+  --ui-accent-soft: #e8eff6;
+
+  --ui-chart-copilot: #1f4e79;
+  --ui-chart-antigravity: #3f6f5e;
+  --ui-chart-claude: #8f5b3a;
+
+  --leading-body: 1.85;
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-300);
+
+  --ui-bg: #181d24;
+  --ui-bg-muted: #1d232b;
+  --ui-bg-elevated: #2d3644;
+  --ui-bg-accented: #374252;
+  --ui-bg-inverted: #f4f6f9;
+
+  --ui-border: #364152;
+  --ui-border-muted: #2e3846;
+  --ui-border-accented: #49566a;
+  --ui-border-inverted: #f4f6f9;
+
+  --ui-text-dimmed: #7d8a9c;
+  --ui-text-muted: #9aa7b8;
+  --ui-text-toned: #c1cad5;
+  --ui-text: #dce2ea;
+  --ui-text-highlighted: #f4f6f9;
+  --ui-text-inverted: #181d24;
+
+  --ui-surface: #242c37;
+  --ui-accent-soft: #253b54;
+
+  --ui-chart-copilot: #8db8e2;
+  --ui-chart-antigravity: #7fb5a0;
+  --ui-chart-claude: #d4a37e;
+}
+
+html:lang(en) {
+  --leading-body: 1.65;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--ui-header-height) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Body copy: 17px with language-aware line height (zh 1.85 / en 1.65) */
+@utility body-copy {
+  font-size: 1.0625rem;
+  line-height: var(--leading-body);
+}
+
+/* Mono micro label: section index, eyebrows, ledger row labels */
+@utility ledger-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }

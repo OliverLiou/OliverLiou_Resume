@@ -1,28 +1,36 @@
 <template>
-  <section id="featured" class="bg-elevated">
-    <UContainer class="max-w-5xl py-16 sm:py-20">
-      <SectionHeader
-        :eyebrow="t('sectionHeader.featured.eyebrow')"
-        :title="t('section.featured')"
-        :intro="t('sectionHeader.featured.intro')"
+  <SectionShell
+    id="featured"
+    :index="index"
+    tone="band"
+    :title="t('section.featured')"
+    :eyebrow="t('sectionHeader.featured.eyebrow')"
+    :intro="t('sectionHeader.featured.intro')"
+  >
+    <UPageGrid
+      v-if="featuredProjects.length"
+      class="gap-6 md:grid-cols-2 lg:grid-cols-2"
+    >
+      <ProjectSummaryCard
+        v-for="(project, i) in featuredProjects"
+        :key="project.name"
+        :project="project"
+        variant="featured"
+        :code="`FP-${padIndex(i + 1)}`"
       />
-
-      <div v-if="featuredProjects.length" class="space-y-6">
-        <FeaturedProjectCard
-          v-for="project in featuredProjects"
-          :key="project.name"
-          :project="project"
-        />
-      </div>
-      <p v-else class="text-muted">
-        {{ t('common.noData') }}
-      </p>
-    </UContainer>
-  </section>
+    </UPageGrid>
+    <p v-else class="text-muted">
+      {{ t('common.noData') }}
+    </p>
+  </SectionShell>
 </template>
 
 <script setup lang="ts">
 import { useResumeStore } from '~/stores/resume'
+
+defineProps<{
+  index?: string
+}>()
 
 const { t } = useI18n()
 const resumeStore = useResumeStore()
