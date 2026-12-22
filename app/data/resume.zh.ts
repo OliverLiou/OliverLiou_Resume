@@ -105,7 +105,7 @@ export const resumeDataZh: ResumeState = {
             '推動新一代系統升級 .NET 8 / Nuxt 3，並導入 Microsoft Entra SSO。',
             '建立「先核對計畫、再實作驗證」的 AI 工程協作紀律。',
           ],
-          technologies: ['.NET 8', 'Nuxt 3', 'TypeScript', 'Microsoft Entra SSO', 'Azure DevOps'],
+          technologies: ['.NET 8', 'Nuxt 3', 'TypeScript', 'Microsoft Entra SSO', 'Azure DevOps', 'GitHub Copilot CLI', 'Antigravity CLI', 'Claude Code'],
         },
       ],
     },

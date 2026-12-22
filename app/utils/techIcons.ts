@@ -40,6 +40,12 @@ const TECH_ICON_MAP: Record<string, string> = {
   'NPOI': 'vscode-icons:file-type-excel',
   'jsPDF': 'vscode-icons:file-type-pdf2',
   'BarTender COM': 'lucide:printer',
+
+  // AI CLI tools
+  'GitHub Copilot CLI': 'simple-icons:githubcopilot',
+  'GitHub Copilot': 'simple-icons:githubcopilot',
+  'Antigravity CLI': 'vscode-icons:file-type-gemini',
+  'Claude Code': 'logos:claude-icon',
 }
 
 export const DEFAULT_TECH_ICON = 'lucide:code-2'
@@ -51,4 +57,9 @@ export function getTechIcon(label: string): string {
 /** Monochrome semantic icons get subtle muted coloring; brand icons preserve native colors */
 export function isMonochromeTechIcon(iconId: string): boolean {
   return iconId.startsWith('lucide:') || iconId.startsWith('mdi:')
+}
+
+/** Monochrome brand marks (e.g. GitHub Copilot) use crisp ink/white contrast across light & dark modes */
+export function isBrandMonochromeTechIcon(iconId: string): boolean {
+  return iconId.startsWith('simple-icons:')
 }

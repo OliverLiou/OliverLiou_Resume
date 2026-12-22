@@ -14,7 +14,7 @@
         :icon="showIcons ? getTechIcon(item) : undefined"
         :ui="{
           base: badgeBaseClass,
-          leadingIcon: showIcons && isMonochromeTechIcon(getTechIcon(item)) ? 'size-3.5 shrink-0 text-muted' : 'size-3.5 shrink-0',
+          leadingIcon: iconClassFor(item),
         }"
       />
     </li>
@@ -74,4 +74,12 @@ const resolvedOverflowCount = computed(() => {
   if (props.max && props.items.length > props.max) return props.items.length - props.max
   return 0
 })
+
+function iconClassFor(item: string) {
+  if (!props.showIcons) return 'size-3.5 shrink-0'
+  const iconId = getTechIcon(item)
+  if (isMonochromeTechIcon(iconId)) return 'size-3.5 shrink-0 text-muted'
+  if (isBrandMonochromeTechIcon(iconId)) return 'size-3.5 shrink-0 text-highlighted'
+  return 'size-3.5 shrink-0'
+}
 </script>
