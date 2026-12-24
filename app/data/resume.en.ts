@@ -513,6 +513,4 @@ export const resumeDataEn: ResumeState = {
       { name: 'Image & Content Generation', input: undefined, tools: undefined, outputLink: undefined },
     ],
   },
-  // Personal creation: add the resume-based song here once it is ready; the section stays hidden while empty
-  personalWorks: [],
 }

@@ -11,35 +11,51 @@
   },
   "aiWorkflow": {
     "loop": {
-      "ariaStepper": "四步 AI 開發迴圈",
+      "ariaStepper": "四步 AI 開發迴圈：盤點規劃與核對修訂可雙向反覆，確認驗收後再進入實作驗證",
       "habitsTitle": "日常工程習慣",
-      "intro": "改碼前先對齊計畫，確認無誤後才進入實作與驗證。",
+      "intro": "改碼前先透過規劃與核對收斂方向，鎖定驗收條件後才放行實作。",
+      "returnSrOnly": "未對齊時退回步驟 01 修訂",
       "title": "核心開發迴圈與工程習慣"
     },
-    "scenarios": {
-      "intro": "依任務類型調整切入點，讓 AI 輔助加速而非取代工程判斷。",
-      "title": "典型工作場景與切入點"
-    },
     "usage": {
-      "ariaActivityChart": "三大主要 AI 工具近 {months} 個月逐月會話數堆疊長條圖",
       "ariaTabs": "切換 AI 使用紀錄圖表視圖",
       "ariaTokenChart": "三大主要 AI 工具自 {start} 起逐月 Token 用量堆疊長條圖",
       "axis": {
         "sessions": "會話數",
         "tokens": "百萬 Token"
       },
-      "footnote": "僅計 GitHub Copilot（含前期 VS Code Chat）、Antigravity CLI、Claude Code 本機紀錄（不估費用）；{start} 起收錄完整 Token，* 為當月累積中。",
-      "intro": "近 {months} 個月三大主力工具使用軌跡，從 IDE 對話演進至命令列協作。",
-      "scope": "主要使用工具統計",
+      "footnote": "僅計三大工具本機 CLI 紀錄（不含 IDE Chat 與桌面 App），濾除系統測試空紀錄；Token 採 delta 統計並含 Cache Read。2026/06 前 Copilot CLI 未留存本機 Token 檔；* 表示當月累積中。",
+      "intro": "聚焦三大 CLI 工具的本機使用軌跡，依成本與模型能力持續調整選型。",
+      "kpi": {
+        "activeDays": "活躍開發日",
+        "daysValue": "{count} 天",
+        "monthsCount": "本機 CLI 追蹤",
+        "monthsValue": "{count} 個月",
+        "totalTokens": "CLI 累計 Token",
+        "uniqueSessions": "CLI 獨立會話"
+      },
+      "lanes": {
+        "caption": "三大 CLI 工具逐月活躍日數",
+        "cellAria": "{month} {tool} {count} 天",
+        "legendLabel": "每格為當月活躍日數",
+        "toolHeader": "工具",
+        "totalHeader": "合計"
+      },
+      "range": {
+        "all": "全部",
+        "ariaLabel": "篩選統計年份範圍",
+        "recent12": "近 12 個月"
+      },
+      "scope": "僅計三大 CLI 工具",
       "tabs": {
-        "activity": "活躍軌跡（{months} 個月）",
-        "tokens": "Token 用量（{start} 起）"
+        "lanes": "活躍日泳道",
+        "tokens": "Token 用量"
       },
       "title": "長期實踐與工具演進",
       "tools": {
         "antigravity": "Antigravity CLI",
         "claudeCode": "Claude Code",
-        "copilot": "GitHub Copilot"
+        "copilot": "GitHub Copilot CLI"
       },
       "tooltip": {
         "activeDays": "活躍日數",
@@ -100,13 +116,8 @@
     "aiWorkflow": "AI 工作法",
     "contact": "聯絡方式",
     "experience": "經歷與學歷",
-    "featured": "精選專案",
-    "personalCreation": "個人創作",
-    "projects": "專案一覽"
-  },
-  "personalCreation": {
-    "subtitle": "用 AI 協作完成的個人創作",
-    "title": "個人創作"
+    "projects": "代表專案",
+    "sideProjects": "個人專案"
   },
   "project": {
     "caseLabel": "專案案例",
@@ -121,7 +132,9 @@
     "period": "專案期間",
     "stack": "技術棧",
     "technologies": "使用技術",
-    "title": "專案一覽"
+    "tierCore": "主力案例",
+    "tierExtended": "延伸與代表系統",
+    "title": "代表專案"
   },
   "punct": {
     "colon": "：",
@@ -137,14 +150,13 @@
     "aiWorkflow": "AI 工作法",
     "contact": "聯絡方式",
     "experience": "經歷與學歷",
-    "featured": "精選專案",
-    "personalCreation": "個人創作",
-    "projects": "專案一覽"
+    "projects": "代表專案",
+    "sideProjects": "個人專案"
   },
   "sectionHeader": {
     "aiWorkflow": {
       "eyebrow": "AI Workflow",
-      "intro": "以本機使用紀錄與固定開發紀律，維持可控的 AI 協作交付。"
+      "intro": "記錄 CLI 工具使用軌跡與固定開發紀律，呈現可控且可驗證的 AI 協作方式。"
     },
     "contact": {
       "eyebrow": "Contact",
@@ -154,17 +166,13 @@
       "eyebrow": "Experience & Education",
       "intro": "九年在同一家製造業企業，從維護既有桌面系統起步，一路成長為負責核心系統建置與架構演進的資深全端工程師。"
     },
-    "featured": {
-      "eyebrow": "Featured Projects",
-      "intro": "兩套長期穩定運行、深度服務跨部門與製造現場的核心企業系統。"
-    },
-    "personalCreation": {
-      "eyebrow": "Personal Work",
-      "intro": "工作之餘結合 AI 工具進行的創作實驗與 Side Project 紀錄。"
-    },
     "projects": {
-      "eyebrow": "All Projects",
-      "intro": "二代架構重構、大宗原料採購自動化與內外部協作平台。"
+      "eyebrow": "Selected Projects",
+      "intro": "五套正式上線或試點運行之製造業核心系統，涵蓋跨部門協作、排程演算法與架構演進。"
+    },
+    "sideProjects": {
+      "eyebrow": "Side Projects",
+      "intro": "工作之餘獨立開發的公開專案，呈現前後端架構整理與工具實作；完整說明與原始碼見 GitHub。"
     }
   },
   "seo": {
@@ -174,6 +182,16 @@
   "settings": {
     "language": "語言",
     "theme": "主題"
+  },
+  "sideProjects": {
+    "repoAria": "於 GitHub 檢視 {project} 的 {repo}（另開新分頁）",
+    "repoGeneric": "GITHUB REPOSITORY",
+    "role": {
+      "backend": "BACKEND",
+      "frontend": "FRONTEND"
+    },
+    "source": "原始碼",
+    "sourceMulti": "原始碼 · 前後端 {count} 個 Repo"
   },
   "theme": {
     "dark": "深色模式",

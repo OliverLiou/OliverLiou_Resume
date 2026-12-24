@@ -2,7 +2,7 @@
   <SectionShell
     id="experience"
     :index="index"
-    :rule="hasAiWorkflow ? 'none' : 'hair'"
+    :tone="tone"
     :title="t('section.experience')"
     :eyebrow="t('sectionHeader.experience.eyebrow')"
     :intro="t('sectionHeader.experience.intro')"
@@ -161,14 +161,16 @@
 import { useResumeStore } from '~/stores/resume'
 import type { Period } from '~/types/resume'
 
+import type { SectionTone } from '~/composables/useResumeSections'
+
 defineProps<{
   index?: string
+  tone?: SectionTone
 }>()
 
 const { t } = useI18n()
 const resumeStore = useResumeStore()
 
-const hasAiWorkflow = computed(() => Boolean(resumeStore.aiWorkflow))
 const educationList = computed(() => resumeStore.education ?? [])
 
 const companies = computed(() =>

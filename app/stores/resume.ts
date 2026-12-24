@@ -14,7 +14,7 @@ export const useResumeStore = defineStore('resume', () => {
   const skills = computed(() => resumeData.value.skills)
   const projects = computed(() => resumeData.value.projects)
   const education = computed(() => resumeData.value.education)
-  const personalWorks = computed(() => resumeData.value.personalWorks)
+  const sideProjects = computed(() => resumeData.value.sideProjects ?? [])
 
   // Getters (now computed)
   const sortedExperiences = computed(() => {
@@ -57,7 +57,7 @@ export const useResumeStore = defineStore('resume', () => {
     education,
     aiApplication,
     aiWorkflow,
-    personalWorks,
+    sideProjects,
 
     // Getters
     sortedExperiences,

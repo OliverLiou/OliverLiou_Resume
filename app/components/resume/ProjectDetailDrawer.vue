@@ -29,6 +29,13 @@
         <span class="block text-xl font-semibold tracking-tight text-highlighted sm:text-2xl">
           {{ activeProject.name }}
         </span>
+        <span
+          v-if="activeProject.relation"
+          class="flex items-center gap-1.5 font-mono text-xs font-medium text-primary"
+        >
+          <UIcon name="i-lucide-git-branch" aria-hidden="true" class="size-3.5 shrink-0" />
+          <span>{{ activeProject.relation }}</span>
+        </span>
       </div>
     </template>
 

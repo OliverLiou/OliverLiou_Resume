@@ -57,6 +57,14 @@ export default defineNuxtConfig({
         'simple-icons:githubcopilot',
         'vscode-icons:file-type-gemini',
         'logos:claude-icon',
+        // AI workflow loop connectors & habit ledger (habit icons come from data)
+        'lucide:arrow-left-right',
+        'lucide:arrow-up-down',
+        'lucide:clipboard-check',
+        'lucide:search-code',
+        'lucide:book-marked',
+        // Project relation badge
+        'lucide:git-branch',
       ],
     },
   },

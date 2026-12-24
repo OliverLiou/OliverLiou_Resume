@@ -35,8 +35,8 @@ export const resumeDataZh: ResumeState = {
     ],
     links: [
       {
-        label: '看精選專案',
-        to: '#featured',
+        label: '看代表專案',
+        to: '#projects',
         leadingIcon: 'lucide:arrow-down',
         color: 'primary',
         variant: 'solid',
@@ -153,9 +153,10 @@ export const resumeDataZh: ResumeState = {
             defaultExpanded: true,
             icon: 'streamline:ai-prompt-spark-remix',
             children: [
-              { label: 'GitHub Copilot', icon: 'logos:github-copilot' },
-              { label: 'GitHub Spec-Kit', icon: 'lucide:sprout' },
+              { label: 'GitHub Copilot CLI', icon: 'logos:github-copilot' },
+              { label: 'Antigravity CLI', icon: 'vscode-icons:file-type-gemini' },
               { label: 'Claude Code', icon: 'logos:claude-icon' },
+              { label: 'GitHub Spec-Kit', icon: 'lucide:sprout' },
             ],
           },
           { label: 'Railway', icon: 'simple-icons:railway' },
@@ -166,6 +167,7 @@ export const resumeDataZh: ResumeState = {
   projects: [
     {
       name: '報價系統',
+      anchor: 'project-quotation',
       nameEn: 'Cross-Department Quotation System',
       description:
         '車用零組件新專案跨部門成本報價平台，串聯並行協作與 PLM 雙向同步。',
@@ -221,7 +223,7 @@ export const resumeDataZh: ResumeState = {
         '139 件立項獲合約（52.5%）',
       ],
       followUp: {
-        text: '因舊件仍仰賴人工查 EBS（耗時 1～2 個月），後續獨立設計並實作二代快速報價系統。',
+        text: '舊件仍仰賴人工查 EBS（耗時 1–2 個月），後續設計並實作二代快速報價系統。',
         linkText: '查看快速報價系統',
         linkTo: '#project-quick-quote',
       },
@@ -286,6 +288,7 @@ export const resumeDataZh: ResumeState = {
     {
       name: '快速報價系統',
       anchor: 'project-quick-quote',
+      relation: '報價系統 · 二代演進',
       nameEn: 'Quickly Price Quotation Program',
       description:
         '二代 BOM 成本試算平台，以 .NET 8 + Nuxt 3 突破舊件人工查價瓶頸。',
@@ -331,6 +334,11 @@ export const resumeDataZh: ResumeState = {
         '舊件報價最快 1 週內完成',
         '核心架構程式碼精簡 ~60%',
       ],
+      followUp: {
+        text: '本系統承接一代報價系統之舊件查價瓶頸，重構為 .NET 8 + Nuxt 3 動態試算架構。',
+        linkText: '回看一代報價系統',
+        linkTo: '#project-quotation',
+      },
     },
     {
       name: '鋼捲原料採購與庫存推移管理系統',
@@ -548,64 +556,92 @@ export const resumeDataZh: ResumeState = {
     steps: [
       {
         code: '01',
-        title: '產生計畫',
-        description: '先盤點現況，列出改動方案',
+        title: '盤點規劃',
+        description: '分析現況與依賴，擬定改動方案',
       },
       {
         code: '02',
-        title: '人工核對',
-        description: '檢視範圍與風險，未對齊退回',
+        title: '核對修訂',
+        description: '審查風險與範圍，反覆收斂共識',
         highlight: true,
       },
       {
         code: '03',
-        title: '認知同步',
-        description: '確認邊界與驗收條件',
+        title: '確認驗收',
+        description: '鎖定改動邊界、測試項目與交付條件',
       },
       {
         code: '04',
-        title: '開始實作',
-        description: '核准後改碼並執行驗證',
+        title: '實作驗證',
+        description: '核准後改碼，依風險完成測試確認',
       },
     ],
-    loopNote: '步驟 02 未對齊時退回步驟 01 調整，確認後才放行實作。',
     habits: [
       {
-        title: '計畫對齊後才改碼',
-        description: '先審方案再放行編輯，避免方向偏移。',
+        title: '根因優先，證據驅動',
+        description: '先唯讀查核檔案、紀錄與既有實作，確認事實依據再提出修補，不憑猜測改碼。',
+        icon: 'i-lucide-search-code',
       },
       {
-        title: '先盤點根因再動手',
-        description: '定位檔案與事實依據，不憑猜測修改。',
+        title: '最小改動與架構一致',
+        description: '嚴控編輯範圍，沿用既有型別、命名與分層，避免 AI 順手重構無關模組。',
+        icon: 'i-lucide-clipboard-check',
       },
       {
-        title: '依風險執行對應驗證',
-        description: '建置、diff、唯讀查核與實機確認把關。',
+        title: '依風險分級驗證',
+        description: '對應改動影響執行建置、型別檢查、diff 審閱與實機操作確認，不跳過收尾把關。',
+        icon: 'i-lucide-shield-check',
       },
       {
         title: '以 Skill 固化工程規範',
-        description: '善用可重用規範，維持提交與產出一致。',
-      },
-    ],
-    scenarios: [
-      {
-        label: '舊系統盤點',
-        description: '唯讀掃描結構與依賴，快速釐清多年專案脈絡。',
-      },
-      {
-        label: '異常除錯定位',
-        description: '提供錯誤與檔案路徑，收斂根因假說後再修補。',
-      },
-      {
-        label: '功能與重構實作',
-        description: '依核對計畫分步改碼，維持既有架構與型別一致。',
-      },
-      {
-        label: '交付前收尾查核',
-        description: '執行建置、diff 檢視與規範提交，降低回歸風險。',
+        description: '將高頻開發規則與提交慣例寫成可重用 Skill，減少重複交代並維持產出一致。',
+        icon: 'i-lucide-book-marked',
       },
     ],
   },
-  // 個人創作：以履歷內容創作的歌曲完成後再填入；為空時區塊不顯示
-  personalWorks: [],
+  sideProjects: [
+    {
+      id: 'fullstack-starter',
+      title: '企業應用系統開發樣板',
+      subtitle: 'Full-Stack Starter Kit',
+      badge: '全端樣板 · 2 Repos',
+      summary: '整合企業後台登入驗證、角色權限、使用者管理與異動追蹤的前後端分離開發樣板。',
+      features: [
+        '一般／AD 登入，401 共用續期換發 Access Token',
+        '路由驅動選單、共用表格與 Zod 動態驗證表單',
+        '交易內跨表異動追蹤、共用側欄與 API 範本',
+      ],
+      repos: [
+        {
+          name: 'nuxt-dashboard-starter',
+          url: 'https://github.com/OliverLiou/nuxt-dashboard-starter',
+          role: 'frontend',
+          stack: 'Nuxt',
+        },
+        {
+          name: 'dotnet-webapi-starter',
+          url: 'https://github.com/OliverLiou/dotnet-webapi-starter',
+          role: 'backend',
+          stack: '.NET Web API',
+        },
+      ],
+    },
+    {
+      id: 'srt-generator',
+      title: 'srt-generator',
+      badge: 'Python CLI',
+      summary: '搭配 Whisper 對齊歌詞與音檔時間軸，保留原稿繁體用字與斷句的字幕工具。',
+      features: [
+        '僅做時間對齊，保留原稿繁體用字與分行不重新辨識',
+        '自動清理空行與段落標記，支援保留標記及逐字模式',
+        '執行前先檢查輸入與 FFmpeg，自動選用 CUDA 或 CPU',
+      ],
+      repos: [
+        {
+          name: 'srt-generator',
+          url: 'https://github.com/OliverLiou/srt-generator',
+        },
+      ],
+    },
+  ],
 }

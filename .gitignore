@@ -26,3 +26,6 @@ logs
 
 # Docs
 project-docs/
+
+# Raw AI usage exports (local paths & chat titles) - sanitized via npm run sync:ai-usage
+track-ai-usage/

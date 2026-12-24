@@ -116,14 +116,28 @@ export interface Project {
   followUp?: ProjectFollowUp
   /** Stable in-page anchor id (locale-independent), e.g. target of a followUp link */
   anchor?: string
+  /** Optional evolution/lineage badge displayed on cards and drawer header */
+  relation?: string
 }
 
-// Personal creation (Side Project)
-export interface PersonalWork {
+// Side Projects (open-source / personal engineering builds)
+export type SideProjectRepoRole = 'frontend' | 'backend'
+
+export interface SideProjectRepo {
+  name: string
+  url: string
+  role?: SideProjectRepoRole
+  stack?: string
+}
+
+export interface SideProject {
+  id: string
   title: string
-  description: string
-  videoUrl?: string
+  subtitle?: string
   badge?: string
+  summary: string
+  features: string[]
+  repos: SideProjectRepo[]
 }
 
 // Education
@@ -176,43 +190,36 @@ export interface AiApplicationData {
   knowledgeTopics: AiKnowledgeTopic[]
 }
 
-// AI Workflow Section (04)
+// AI Workflow Section (03)
 export type AiUsageToolKey = 'copilot' | 'antigravity' | 'claudeCode'
 
-export interface AiUsageToolMonthly {
+export interface AiUsageToolMonthlyStat {
+  tokens: number
   activeDays: number
   sessions: number
-  tokens: number | null
 }
 
-export interface AiUsageMonthlyRecord {
+export interface AiUsageMonthlyItem {
   month: string
   activeDays: number
-  sessions: number
-  prompts: number
-  tokenMeasurable: boolean
-  totalTokens: number | null
-  byTool: Record<AiUsageToolKey, AiUsageToolMonthly>
+  byTool: Record<AiUsageToolKey, AiUsageToolMonthlyStat>
 }
 
 export interface AiUsageDataset {
   meta: {
-    updatedAt: string
     rangeStart: string
     rangeEnd: string
-    tokenTrackingStart: string
     isLatestMonthPartial: boolean
-    scope: string
+    years: number[]
     tools: AiUsageToolKey[]
   }
-  summary: {
+  kpi: {
+    totalTokens: number
     monthsCount: number
     activeDays: number
-    sessions: number
-    prompts: number
-    measurableTokens: number
+    uniqueSessions: number
   }
-  monthly: AiUsageMonthlyRecord[]
+  monthly: AiUsageMonthlyItem[]
 }
 
 export interface AiWorkflowStep {
@@ -225,18 +232,12 @@ export interface AiWorkflowStep {
 export interface AiWorkflowHabit {
   title: string
   description: string
-}
-
-export interface AiWorkflowScenario {
-  label: string
-  description: string
+  icon?: string
 }
 
 export interface AiWorkflowData {
   steps: AiWorkflowStep[]
-  loopNote: string
   habits: AiWorkflowHabit[]
-  scenarios: AiWorkflowScenario[]
 }
 
 // Store State
@@ -248,7 +249,7 @@ export interface ResumeState {
   education: Education[]
   ai: AiApplicationData
   aiWorkflow?: AiWorkflowData
-  personalWorks: PersonalWork[]
+  sideProjects?: SideProject[]
 }
 
 // UI Component Types

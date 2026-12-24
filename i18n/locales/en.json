@@ -56,12 +56,7 @@
     "contact": "Contact",
     "experience": "Experience",
     "featured": "Featured Projects",
-    "personalCreation": "Personal Work",
     "projects": "All Projects"
-  },
-  "personalCreation": {
-    "subtitle": "Personal work created with AI",
-    "title": "Personal Work"
   },
   "project": {
     "description": "Description",
@@ -88,7 +83,6 @@
     "contact": "Contact",
     "experience": "Work Experience",
     "featured": "Featured Projects",
-    "personalCreation": "Personal Work",
     "projects": "All Projects"
   },
   "sectionHeader": {
@@ -103,10 +97,6 @@
     "featured": {
       "eyebrow": "Featured Projects",
       "intro": "Two long-running enterprise core systems serving cross-department operations and manufacturing floors."
-    },
-    "personalCreation": {
-      "eyebrow": "Personal Work",
-      "intro": "Creative experiments and side projects built with AI tools outside of work."
     },
     "projects": {
       "eyebrow": "All Projects",

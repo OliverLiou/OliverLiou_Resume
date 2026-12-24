@@ -6,19 +6,15 @@
     :aria-labelledby="headingId"
     :on-click="handleOpen"
     :ui="{
-      root: [
-        'group flex h-full cursor-pointer flex-col rounded-xl border border-default bg-surface ring-0',
-        'shadow-[0_1px_2px_rgba(20,23,28,0.05)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.26),inset_0_1px_0_rgba(255,255,255,0.05)]',
-        'transition-colors hover:border-primary focus-within:border-primary',
-      ],
+      root: ['group cursor-pointer transition-colors hover:border-primary focus-within:border-primary', LEDGER_CARD_SHELL],
       container: 'flex h-full flex-col p-5 sm:p-6 gap-y-0',
       wrapper: 'flex h-full flex-col items-stretch',
-      body: 'flex flex-1 flex-col',
+      body: variant === 'compact' ? compactBodyClass : 'flex flex-1 flex-col',
     }"
   >
     <template #body>
       <!-- Top meta row -->
-      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 sm:max-lg:[grid-area:meta]">
         <span
           v-if="code"
           aria-hidden="true"
@@ -29,19 +25,31 @@
         <ProjectMeta v-if="project.period" :period="project.period" />
       </div>
 
-      <!-- Title -->
-      <h3
-        :id="headingId"
-        class="mt-2.5 font-semibold tracking-tight text-highlighted transition-colors group-hover:text-primary"
-        :class="variant === 'featured' ? 'text-xl' : 'text-lg leading-snug xl:min-h-[3.25rem]'"
+      <!-- Title + optional lineage badge (block min-height keeps 3-column summaries aligned) -->
+      <div
+        class="mt-2.5"
+        :class="variant === 'compact' && 'sm:max-lg:[grid-area:title] lg:min-h-14'"
       >
-        {{ project.name }}
-      </h3>
+        <h3
+          :id="headingId"
+          class="font-semibold tracking-tight text-highlighted transition-colors group-hover:text-primary"
+          :class="variant === 'featured' ? 'text-xl' : 'text-lg leading-snug'"
+        >
+          {{ project.name }}
+        </h3>
+        <p
+          v-if="project.relation"
+          class="mt-1 flex items-center gap-1.5 font-mono text-xs font-medium text-primary"
+        >
+          <UIcon name="i-lucide-git-branch" aria-hidden="true" class="size-3.5 shrink-0" />
+          <span>{{ project.relation }}</span>
+        </p>
+      </div>
 
       <!-- Compact variant: single standout metric block -->
       <div
         v-if="variant === 'compact' && project.headlineMetric"
-        class="mt-4 overflow-hidden rounded-lg border-t-2 border-primary bg-accent-soft/75 px-3.5 py-2.5"
+        class="mt-4 overflow-hidden rounded-lg border-t-2 border-primary bg-accent-soft/75 px-3.5 py-2.5 sm:max-lg:mt-0 sm:max-lg:self-start sm:max-lg:[grid-area:metric]"
       >
         <p class="font-mono text-base font-semibold leading-tight tracking-tight text-primary tabular-nums">
           {{ project.headlineMetric.value }}
@@ -54,7 +62,7 @@
       <!-- Concise 1-line summary hook -->
       <p
         class="text-sm leading-relaxed text-toned"
-        :class="variant === 'featured' ? 'mt-2' : 'mt-3.5'"
+        :class="variant === 'featured' ? 'mt-2' : 'mt-3.5 sm:max-lg:mt-2.5 sm:max-lg:[grid-area:summary]'"
       >
         {{ summaryText }}
       </p>
@@ -85,8 +93,11 @@
       </template>
 
       <!-- Footer: 2 primary framework badges + "+N" + action trigger pinned to bottom -->
-      <div class="mt-auto pt-5">
-        <div class="border-t border-default pt-4">
+      <div class="mt-auto pt-5" :class="variant === 'compact' && 'sm:max-lg:[grid-area:footer]'">
+        <div
+          class="border-t border-default pt-4"
+          :class="variant === 'compact' && 'sm:max-lg:flex sm:max-lg:items-center sm:max-lg:justify-between sm:max-lg:gap-4'"
+        >
           <TechTagList
             v-if="cardTechnologies.length"
             :items="cardTechnologies"
@@ -95,7 +106,10 @@
             :label="t('project.stack')"
           />
 
-          <div class="mt-3.5 flex items-center justify-end">
+          <div
+            class="mt-3.5 flex items-center justify-end"
+            :class="variant === 'compact' && 'sm:max-lg:mt-0 sm:max-lg:shrink-0'"
+          >
             <button
               type="button"
               class="inline-flex items-center gap-1.5 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -127,6 +141,13 @@ const props = defineProps<{
 
 const { t, te } = useI18n()
 const { openProject } = useProjectDrawer()
+
+// Compact cards: vertical stack on phones & desktop columns, horizontal row card on tablets (no JS media query)
+const compactBodyClass = [
+  'flex flex-1 flex-col',
+  'sm:max-lg:grid sm:max-lg:grid-cols-[minmax(0,1fr)_11rem] sm:max-lg:grid-rows-[auto_auto_1fr_auto] sm:max-lg:gap-x-6',
+  "sm:max-lg:[grid-template-areas:'meta_metric'_'title_metric'_'summary_metric'_'footer_footer']",
+].join(' ')
 
 const anchorId = computed(() => projectAnchor(props.project))
 const headingId = computed(() => `${anchorId.value}-card-title`)

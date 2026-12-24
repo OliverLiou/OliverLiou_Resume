@@ -2,7 +2,7 @@
   <SectionShell
     id="contact"
     :index="index"
-    tone="band"
+    :tone="tone"
     rule="thick"
     intro-size="lg"
     :title="t('section.contact')"
@@ -14,9 +14,14 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+import type { SectionTone } from '~/composables/useResumeSections'
+
+withDefaults(defineProps<{
   index?: string
-}>()
+  tone?: SectionTone
+}>(), {
+  tone: 'surface',
+})
 
 const { t } = useI18n()
 </script>
